@@ -29,29 +29,23 @@ type plainAuth struct {
 // or is connected to localhost. Otherwise authentication will fail with an
 // error, without sending the credentials.
 func PlainAuth(identity, username, password, host string, allowUnenc bool) Auth {
-	return &plainAuth{identity, username, password, host, allowUnenc}
+	_ = "STUB: not implemented"
+	return *new(Auth)
 }
 
 func (a *plainAuth) Start(server *ServerInfo) (string, []byte, error) {
+	_ = "STUB: not implemented"
 	// Must have TLS, or else localhost server.
 	// Note: If TLS is not true, then we can't trust ANYTHING in ServerInfo.
 	// In particular, it doesn't matter if the server advertises PLAIN auth.
 	// That might just be the attacker saying
 	// "it's ok, you can trust me with your password."
-	if !a.allowUnencryptedAuth && !server.TLS && !isLocalhost(server.Name) {
-		return "", nil, ErrUnencrypted
-	}
-	if server.Name != a.host {
-		return "", nil, ErrWrongHostname
-	}
-	resp := []byte(a.identity + "\x00" + a.username + "\x00" + a.password)
-	return "PLAIN", resp, nil
+	return "", nil, nil
 }
 
 func (a *plainAuth) Next(_ []byte, more bool) ([]byte, error) {
-	if more {
-		// We've already sent everything.
-		return nil, ErrUnexpectedServerChallange
-	}
+	_ = "STUB: not implemented"
+
+	// We've already sent everything.
 	return nil, nil
 }

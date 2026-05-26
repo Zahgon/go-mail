@@ -52,6 +52,4 @@ type ServerInfo struct {
 	Auth []string // advertised authentication mechanisms
 }
 
-func isLocalhost(name string) bool {
-	return name == "localhost" || name == "127.0.0.1" || name == "::1"
-}
+func isLocalhost(name string) bool { _ = "STUB: not implemented"; return false }

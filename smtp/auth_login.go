@@ -4,10 +4,6 @@
 
 package smtp
 
-import (
-	"fmt"
-)
-
 // loginAuth is the type that satisfies the Auth interface for the "SMTP LOGIN" auth
 type loginAuth struct {
 	username, password   string
@@ -37,41 +33,25 @@ type loginAuth struct {
 // or is connected to localhost. Otherwise authentication will fail with an
 // error, without sending the credentials.
 func LoginAuth(username, password, host string, allowUnenc bool) Auth {
-	return &loginAuth{username, password, host, 0, allowUnenc}
+	_ = "STUB: not implemented"
+	return *new(Auth)
 }
 
 // Start begins the SMTP authentication process by validating server's TLS status and hostname.
 // Returns "LOGIN" on success.
 func (a *loginAuth) Start(server *ServerInfo) (string, []byte, error) {
+	_ = "STUB: not implemented"
 	// Must have TLS, or else localhost server.
 	// Note: If TLS is not true, then we can't trust ANYTHING in ServerInfo.
 	// In particular, it doesn't matter if the server advertises LOGIN auth.
 	// That might just be the attacker saying
 	// "it's ok, you can trust me with your password."
-	if !a.allowUnencryptedAuth && !server.TLS && !isLocalhost(server.Name) {
-		return "", nil, ErrUnencrypted
-	}
-	if server.Name != a.host {
-		return "", nil, ErrWrongHostname
-	}
-	a.respStep = 0
-	return "LOGIN", nil, nil
+	return "", nil, nil
 }
 
 // Next processes responses from the server during the SMTP authentication exchange, sending the
 // username and password.
 func (a *loginAuth) Next(fromServer []byte, more bool) ([]byte, error) {
-	if more {
-		switch a.respStep {
-		case 0:
-			a.respStep++
-			return []byte(a.username), nil
-		case 1:
-			a.respStep++
-			return []byte(a.password), nil
-		default:
-			return nil, fmt.Errorf("%w: %s", ErrUnexpectedServerResponse, string(fromServer))
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil, nil
 }

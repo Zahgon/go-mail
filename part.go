@@ -5,7 +5,6 @@
 package mail
 
 import (
-	"bytes"
 	"io"
 )
 
@@ -35,13 +34,7 @@ type Part struct {
 // Returns:
 //   - A byte slice containing the part's content.
 //   - An error if the writeFunc encounters an issue.
-func (p *Part) GetContent() ([]byte, error) {
-	var b bytes.Buffer
-	if _, err := p.writeFunc(&b); err != nil {
-		return nil, err
-	}
-	return b.Bytes(), nil
-}
+func (p *Part) GetContent() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // GetCharset returns the currently set Charset of the Part.
 //
@@ -50,50 +43,57 @@ func (p *Part) GetContent() ([]byte, error) {
 // Returns:
 //   - The Charset of the Part.
 func (p *Part) GetCharset() Charset {
-	return p.charset
+	_ = "STUB: not implemented"
+
+	// GetContentType returns the currently set ContentType of the Part.
+	//
+	// This function returns the ContentType that is currently set for the Part.
+	//
+	// Returns:
+	//   - The ContentType of the Part.
+	return *new(Charset)
 }
 
-// GetContentType returns the currently set ContentType of the Part.
-//
-// This function returns the ContentType that is currently set for the Part.
-//
-// Returns:
-//   - The ContentType of the Part.
 func (p *Part) GetContentType() ContentType {
-	return p.contentType
+	_ = "STUB: not implemented"
+	return *
+
+	// GetEncoding returns the currently set Encoding of the Part.
+	//
+	// This function returns the Encoding that is currently set for the Part.
+	//
+	// Returns:
+	//   - The Encoding of the Part.
+	new(ContentType)
 }
 
-// GetEncoding returns the currently set Encoding of the Part.
-//
-// This function returns the Encoding that is currently set for the Part.
-//
-// Returns:
-//   - The Encoding of the Part.
 func (p *Part) GetEncoding() Encoding {
-	return p.encoding
+	_ = "STUB: not implemented"
+
+	// GetWriteFunc returns the currently set WriteFunc of the Part.
+	//
+	// This function returns the WriteFunc that is currently set for the Part, which writes
+	// the part's content to an io.Writer.
+	//
+	// Returns:
+	//   - The WriteFunc of the Part, which is a function that takes an io.Writer and returns
+	//     the number of bytes written and an error (if any).
+	return *new(Encoding)
 }
 
-// GetWriteFunc returns the currently set WriteFunc of the Part.
-//
-// This function returns the WriteFunc that is currently set for the Part, which writes
-// the part's content to an io.Writer.
-//
-// Returns:
-//   - The WriteFunc of the Part, which is a function that takes an io.Writer and returns
-//     the number of bytes written and an error (if any).
 func (p *Part) GetWriteFunc() func(io.Writer) (int64, error) {
-	return p.writeFunc
+	_ = "STUB: not implemented"
+
+	// GetDescription returns the currently set Content-Description of the Part.
+	//
+	// This function returns the Content-Description that is currently set for the Part.
+	//
+	// Returns:
+	//   - The Content-Description of the Part as a string.
+	return nil
 }
 
-// GetDescription returns the currently set Content-Description of the Part.
-//
-// This function returns the Content-Description that is currently set for the Part.
-//
-// Returns:
-//   - The Content-Description of the Part as a string.
-func (p *Part) GetDescription() string {
-	return p.description
-}
+func (p *Part) GetDescription() string { _ = "STUB: not implemented"; return "" }
 
 // SetContent overrides the content of the Part with the given string.
 //
@@ -102,10 +102,7 @@ func (p *Part) GetDescription() string {
 //
 // Parameters:
 //   - content: The string that will replace the current content of the Part.
-func (p *Part) SetContent(content string) {
-	buffer := bytes.NewBufferString(content)
-	p.writeFunc = writeFuncFromBuffer(buffer)
-}
+func (p *Part) SetContent(content string) { _ = "STUB: not implemented"; return }
 
 // SetContentType overrides the ContentType of the Part.
 //
@@ -113,9 +110,7 @@ func (p *Part) SetContent(content string) {
 //
 // Parameters:
 //   - contentType: The new ContentType to be set for the Part.
-func (p *Part) SetContentType(contentType ContentType) {
-	p.contentType = contentType
-}
+func (p *Part) SetContentType(contentType ContentType) { _ = "STUB: not implemented"; return }
 
 // SetCharset overrides the Charset of the Part.
 //
@@ -123,9 +118,7 @@ func (p *Part) SetContentType(contentType ContentType) {
 //
 // Parameters:
 //   - charset: The new Charset to be set for the Part.
-func (p *Part) SetCharset(charset Charset) {
-	p.charset = charset
-}
+func (p *Part) SetCharset(charset Charset) { _ = "STUB: not implemented"; return }
 
 // SetEncoding creates a new mime.WordEncoder based on the encoding setting of the message.
 //
@@ -133,9 +126,7 @@ func (p *Part) SetCharset(charset Charset) {
 //
 // Parameters:
 //   - encoding: The new Encoding to be set for the Part.
-func (p *Part) SetEncoding(encoding Encoding) {
-	p.encoding = encoding
-}
+func (p *Part) SetEncoding(encoding Encoding) { _ = "STUB: not implemented"; return }
 
 // SetDescription overrides the Content-Description of the Part.
 //
@@ -143,9 +134,7 @@ func (p *Part) SetEncoding(encoding Encoding) {
 //
 // Parameters:
 //   - description: The new Content-Description to be set for the Part.
-func (p *Part) SetDescription(description string) {
-	p.description = description
-}
+func (p *Part) SetDescription(description string) { _ = "STUB: not implemented"; return }
 
 // SetIsSMIMESigned sets the flag for signing the Part with S/MIME.
 //
@@ -154,43 +143,48 @@ func (p *Part) SetDescription(description string) {
 // Parameters:
 //   - smime: A boolean indicating whether the Part should be signed with S/MIME.
 func (p *Part) SetIsSMIMESigned(smime bool) {
-	p.smime = smime
+	_ = "STUB: not implemented"
+
+	// SetWriteFunc overrides the WriteFunc of the Part.
+	//
+	// This function sets a new WriteFunc for the Part, replacing the existing one. The WriteFunc
+	// is responsible for writing the Part's content to an io.Writer.
+	//
+	// Parameters:
+	//   - writeFunc: A function that writes the Part's content to an io.Writer and returns
+	//     the number of bytes written and an error (if any).
+	return
 }
 
-// SetWriteFunc overrides the WriteFunc of the Part.
-//
-// This function sets a new WriteFunc for the Part, replacing the existing one. The WriteFunc
-// is responsible for writing the Part's content to an io.Writer.
-//
-// Parameters:
-//   - writeFunc: A function that writes the Part's content to an io.Writer and returns
-//     the number of bytes written and an error (if any).
 func (p *Part) SetWriteFunc(writeFunc func(io.Writer) (int64, error)) {
-	p.writeFunc = writeFunc
+	_ = "STUB: not implemented"
+	return
+
+	// Delete removes the current part from the parts list of the Msg by setting the isDeleted flag to true.
+	//
+	// This function marks the Part as deleted by setting the isDeleted flag to true. The msgWriter
+	// will skip over this Part during processing.
 }
 
-// Delete removes the current part from the parts list of the Msg by setting the isDeleted flag to true.
-//
-// This function marks the Part as deleted by setting the isDeleted flag to true. The msgWriter
-// will skip over this Part during processing.
 func (p *Part) Delete() {
-	p.isDeleted = true
+	_ = "STUB: not implemented"
+
+	// WithPartCharset overrides the default Part charset.
+	//
+	// This function returns a PartOption that allows the charset of a Part to be overridden
+	// with the specified Charset.
+	//
+	// Parameters:
+	//   - charset: The Charset to be set for the Part.
+	//
+	// Returns:
+	//   - A PartOption function that sets the Part's charset.
+	return
 }
 
-// WithPartCharset overrides the default Part charset.
-//
-// This function returns a PartOption that allows the charset of a Part to be overridden
-// with the specified Charset.
-//
-// Parameters:
-//   - charset: The Charset to be set for the Part.
-//
-// Returns:
-//   - A PartOption function that sets the Part's charset.
 func WithPartCharset(charset Charset) PartOption {
-	return func(p *Part) {
-		p.charset = charset
-	}
+	_ = "STUB: not implemented"
+	return *new(PartOption)
 }
 
 // WithPartEncoding overrides the default Part encoding.
@@ -204,9 +198,8 @@ func WithPartCharset(charset Charset) PartOption {
 // Returns:
 //   - A PartOption function that sets the Part's encoding.
 func WithPartEncoding(encoding Encoding) PartOption {
-	return func(p *Part) {
-		p.encoding = encoding
-	}
+	_ = "STUB: not implemented"
+	return *new(PartOption)
 }
 
 // WithPartContentDescription overrides the default Part Content-Description.
@@ -220,9 +213,8 @@ func WithPartEncoding(encoding Encoding) PartOption {
 // Returns:
 //   - A PartOption function that sets the Part's Content-Description.
 func WithPartContentDescription(description string) PartOption {
-	return func(p *Part) {
-		p.description = description
-	}
+	_ = "STUB: not implemented"
+	return *new(PartOption)
 }
 
 // WithSMIMESigning enables the S/MIME signing flag for a Part.
@@ -231,8 +223,4 @@ func WithPartContentDescription(description string) PartOption {
 //
 // Returns:
 //   - A PartOption that sets the S/MIME signing flag to true.
-func WithSMIMESigning() PartOption {
-	return func(p *Part) {
-		p.smime = true
-	}
-}
+func WithSMIMESigning() PartOption { _ = "STUB: not implemented"; return *new(PartOption) }

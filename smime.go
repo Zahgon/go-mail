@@ -9,9 +9,6 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"errors"
-	"fmt"
-
-	"github.com/wneessen/go-mail/internal/pkcs7"
 )
 
 var (
@@ -55,18 +52,8 @@ type SMIME struct {
 func newSMIME(privateKey crypto.PrivateKey, certificate *x509.Certificate,
 	intermediateCertificate *x509.Certificate,
 ) (*SMIME, error) {
-	if privateKey == nil {
-		return nil, ErrPrivateKeyMissing
-	}
-	if certificate == nil {
-		return nil, ErrCertificateMissing
-	}
-
-	return &SMIME{
-		privateKey:       privateKey,
-		certificate:      certificate,
-		intermediateCert: intermediateCertificate,
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // signMessage signs the provided message with S/MIME and returns the signature in DER format.
@@ -81,26 +68,8 @@ func newSMIME(privateKey crypto.PrivateKey, certificate *x509.Certificate,
 //   - A string containing the S/MIME signature in DER format.
 //   - An error if initializing signed data, adding the signer, or finishing the signature fails.
 func (s *SMIME) signMessage(message []byte) (string, error) {
-	signedData, err := pkcs7.NewSignedData(message)
-	if err != nil || signedData == nil {
-		return "", fmt.Errorf("failed to initialize signed data: %w", err)
-	}
-
-	if err = signedData.AddSigner(s.certificate, s.privateKey, pkcs7.SignerInfoConfig{}); err != nil {
-		return "", fmt.Errorf("could not add signer message: %w", err)
-	}
-
-	if s.intermediateCert != nil {
-		signedData.AddCertificate(s.intermediateCert)
-	}
-
-	signedData.Detach()
-	signatureDER, err := signedData.Finish()
-	if err != nil {
-		return "", fmt.Errorf("failed to finish signature: %w", err)
-	}
-
-	return string(signatureDER), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // getLeafCertificate retrieves the leaf certificate from a tls.Certificate.
@@ -119,20 +88,6 @@ func (s *SMIME) signMessage(message []byte) (string, error) {
 //   - The parsed leaf x509 certificate.
 //   - An error if the certificate could not be parsed.
 func getLeafCertificate(keyPairTLS *tls.Certificate) (*x509.Certificate, error) {
-	if keyPairTLS == nil {
-		return nil, errors.New("provided certificate is nil")
-	}
-	if keyPairTLS.Leaf != nil {
-		return keyPairTLS.Leaf, nil
-	}
-
-	if len(keyPairTLS.Certificate) == 0 {
-		return nil, errors.New("certificate chain is empty")
-	}
-	cert, err := x509.ParseCertificate(keyPairTLS.Certificate[0])
-	if err != nil {
-		return nil, err
-	}
-
-	return cert, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

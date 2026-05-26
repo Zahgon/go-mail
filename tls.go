@@ -30,15 +30,4 @@ const (
 //
 // Returns:
 //   - A string representing the TLSPolicy.
-func (p TLSPolicy) String() string {
-	switch p {
-	case TLSMandatory:
-		return "TLSMandatory"
-	case TLSOpportunistic:
-		return "TLSOpportunistic"
-	case NoTLS:
-		return "NoTLS"
-	default:
-		return "UnknownPolicy"
-	}
-}
+func (p TLSPolicy) String() string { _ = "STUB: not implemented"; return "" }

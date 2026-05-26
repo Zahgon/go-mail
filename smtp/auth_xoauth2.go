@@ -13,17 +13,14 @@ type xoauth2Auth struct {
 //
 // https://developers.google.com/gmail/imap/xoauth2-protocol
 // https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth
-func XOAuth2Auth(username, token string) Auth {
-	return &xoauth2Auth{username, token}
-}
+func XOAuth2Auth(username, token string) Auth { _ = "STUB: not implemented"; return *new(Auth) }
 
 func (a *xoauth2Auth) Start(_ *ServerInfo) (string, []byte, error) {
-	return "XOAUTH2", []byte("user=" + a.username + "\x01" + "auth=Bearer " + a.token + "\x01\x01"), nil
+	_ = "STUB: not implemented"
+	return "", nil, nil
 }
 
 func (a *xoauth2Auth) Next(_ []byte, more bool) ([]byte, error) {
-	if more {
-		return []byte(""), nil
-	}
+	_ = "STUB: not implemented"
 	return nil, nil
 }

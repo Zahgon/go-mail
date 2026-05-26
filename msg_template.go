@@ -7,9 +7,6 @@
 package mail
 
 import (
-	"bytes"
-	"errors"
-	"fmt"
 	ht "html/template"
 	tt "text/template"
 )
@@ -33,15 +30,7 @@ import (
 //   - https://datatracker.ietf.org/doc/html/rfc2045
 //   - https://datatracker.ietf.org/doc/html/rfc2046
 func (m *Msg) SetBodyTextTemplate(tpl *tt.Template, data interface{}, opts ...PartOption) error {
-	if tpl == nil {
-		return errors.New(errTplPointerNil)
-	}
-	buffer := bytes.NewBuffer(nil)
-	if err := tpl.Execute(buffer, data); err != nil {
-		return fmt.Errorf(errTplExecuteFailed, err)
-	}
-	writeFunc := writeFuncFromBuffer(buffer)
-	m.SetBodyWriter(TypeTextPlain, writeFunc, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -64,15 +53,7 @@ func (m *Msg) SetBodyTextTemplate(tpl *tt.Template, data interface{}, opts ...Pa
 //   - https://datatracker.ietf.org/doc/html/rfc2045
 //   - https://datatracker.ietf.org/doc/html/rfc2046
 func (m *Msg) SetBodyHTMLTemplate(tpl *ht.Template, data interface{}, opts ...PartOption) error {
-	if tpl == nil {
-		return errors.New(errTplPointerNil)
-	}
-	buffer := bytes.NewBuffer(nil)
-	if err := tpl.Execute(buffer, data); err != nil {
-		return fmt.Errorf(errTplExecuteFailed, err)
-	}
-	writeFunc := writeFuncFromBuffer(buffer)
-	m.SetBodyWriter(TypeTextHTML, writeFunc, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -94,15 +75,7 @@ func (m *Msg) SetBodyHTMLTemplate(tpl *ht.Template, data interface{}, opts ...Pa
 //   - https://datatracker.ietf.org/doc/html/rfc2045
 //   - https://datatracker.ietf.org/doc/html/rfc2046
 func (m *Msg) AddAlternativeTextTemplate(tpl *tt.Template, data interface{}, opts ...PartOption) error {
-	if tpl == nil {
-		return errors.New(errTplPointerNil)
-	}
-	buffer := bytes.NewBuffer(nil)
-	if err := tpl.Execute(buffer, data); err != nil {
-		return fmt.Errorf(errTplExecuteFailed, err)
-	}
-	writeFunc := writeFuncFromBuffer(buffer)
-	m.AddAlternativeWriter(TypeTextPlain, writeFunc, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -124,15 +97,7 @@ func (m *Msg) AddAlternativeTextTemplate(tpl *tt.Template, data interface{}, opt
 //   - https://datatracker.ietf.org/doc/html/rfc2045
 //   - https://datatracker.ietf.org/doc/html/rfc2046
 func (m *Msg) AddAlternativeHTMLTemplate(tpl *ht.Template, data interface{}, opts ...PartOption) error {
-	if tpl == nil {
-		return errors.New(errTplPointerNil)
-	}
-	buffer := bytes.NewBuffer(nil)
-	if err := tpl.Execute(buffer, data); err != nil {
-		return fmt.Errorf(errTplExecuteFailed, err)
-	}
-	writeFunc := writeFuncFromBuffer(buffer)
-	m.AddAlternativeWriter(TypeTextHTML, writeFunc, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -156,11 +121,7 @@ func (m *Msg) AddAlternativeHTMLTemplate(tpl *ht.Template, data interface{}, opt
 func (m *Msg) AttachTextTemplate(
 	name string, tpl *tt.Template, data interface{}, opts ...FileOption,
 ) error {
-	file, err := fileFromTextTemplate(name, tpl, data)
-	if err != nil {
-		return fmt.Errorf("failed to attach template: %w", err)
-	}
-	m.attachments = m.appendFile(m.attachments, file, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -184,11 +145,7 @@ func (m *Msg) AttachTextTemplate(
 func (m *Msg) AttachHTMLTemplate(
 	name string, tpl *ht.Template, data interface{}, opts ...FileOption,
 ) error {
-	file, err := fileFromHTMLTemplate(name, tpl, data)
-	if err != nil {
-		return fmt.Errorf("failed to attach template: %w", err)
-	}
-	m.attachments = m.appendFile(m.attachments, file, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -212,11 +169,7 @@ func (m *Msg) AttachHTMLTemplate(
 func (m *Msg) EmbedTextTemplate(
 	name string, tpl *tt.Template, data interface{}, opts ...FileOption,
 ) error {
-	file, err := fileFromTextTemplate(name, tpl, data)
-	if err != nil {
-		return fmt.Errorf("failed to embed template: %w", err)
-	}
-	m.embeds = m.appendFile(m.embeds, file, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -240,11 +193,7 @@ func (m *Msg) EmbedTextTemplate(
 func (m *Msg) EmbedHTMLTemplate(
 	name string, tpl *ht.Template, data interface{}, opts ...FileOption,
 ) error {
-	file, err := fileFromHTMLTemplate(name, tpl, data)
-	if err != nil {
-		return fmt.Errorf("failed to embed template: %w", err)
-	}
-	m.embeds = m.appendFile(m.embeds, file, opts...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -266,14 +215,8 @@ func (m *Msg) EmbedHTMLTemplate(
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc2183
 func fileFromTextTemplate(name string, tpl *tt.Template, data interface{}) (*File, error) {
-	if tpl == nil {
-		return nil, errors.New(errTplPointerNil)
-	}
-	buffer := bytes.Buffer{}
-	if err := tpl.Execute(&buffer, data); err != nil {
-		return nil, fmt.Errorf(errTplExecuteFailed, err)
-	}
-	return fileFromReader(name, &buffer)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // fileFromHTMLTemplate returns a File pointer from a given html/template.Template.
@@ -294,12 +237,6 @@ func fileFromTextTemplate(name string, tpl *tt.Template, data interface{}) (*Fil
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc2183
 func fileFromHTMLTemplate(name string, tpl *ht.Template, data interface{}) (*File, error) {
-	if tpl == nil {
-		return nil, errors.New(errTplPointerNil)
-	}
-	buffer := bytes.Buffer{}
-	if err := tpl.Execute(&buffer, data); err != nil {
-		return nil, fmt.Errorf(errTplExecuteFailed, err)
-	}
-	return fileFromReader(name, &buffer)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

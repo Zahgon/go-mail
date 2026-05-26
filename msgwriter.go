@@ -5,17 +5,9 @@
 package mail
 
 import (
-	"bytes"
-	"encoding/base64"
-	"fmt"
 	"io"
 	"mime"
 	"mime/multipart"
-	"mime/quotedprintable"
-	"net/textproto"
-	"path/filepath"
-	"sort"
-	"strings"
 )
 
 const (
@@ -74,16 +66,7 @@ type msgWriter struct {
 // Returns:
 //   - The number of bytes successfully written.
 //   - An error if the writing process fails, or if a previous error was encountered.
-func (mw *msgWriter) Write(payload []byte) (int, error) {
-	if mw.err != nil {
-		return 0, fmt.Errorf("failed to write due to previous error: %w", mw.err)
-	}
-
-	var n int
-	n, mw.err = mw.writer.Write(payload)
-	mw.bytesWritten += int64(n)
-	return n, mw.err
-}
+func (mw *msgWriter) Write(payload []byte) (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // writeMsg formats the message and writes it to the msgWriter's io.Writer.
 //
@@ -98,116 +81,15 @@ func (mw *msgWriter) Write(payload []byte) (int, error) {
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc2045 (Multipurpose Internet Mail Extensions - MIME)
 //   - https://datatracker.ietf.org/doc/html/rfc5322 (Internet Message Format)
-func (mw *msgWriter) writeMsg(msg *Msg) {
-	msg.addDefaultHeader()
-	msg.checkUserAgent()
-	mw.writeGenHeader(msg)
-	mw.writePreformattedGenHeader(msg)
+func (mw *msgWriter) writeMsg(msg *Msg) { _ = "STUB: not implemented"; return }
 
-	// Set the FROM header (or envelope FROM if FROM is empty)
-	hasFrom := true
-	from, ok := msg.addrHeader[HeaderFrom]
-	if !ok || (len(from) == 0 || from == nil) {
-		from, ok = msg.addrHeader[HeaderEnvelopeFrom]
-		if !ok || (len(from) == 0 || from == nil) {
-			hasFrom = false
-		}
-	}
-	if hasFrom && (len(from) > 0 && from[0] != nil) {
-		msg.headerCount += mw.writeHeader(Header(HeaderFrom), from[0].String())
-	}
+// Set the FROM header (or envelope FROM if FROM is empty)
 
-	// Set the rest of the address headers
-	for _, to := range []AddrHeader{HeaderTo, HeaderCc, HeaderReplyTo} {
-		if addresses, ok := msg.addrHeader[to]; ok {
-			var val []string
-			for _, addr := range addresses {
-				if addr == nil {
-					continue
-				}
-				val = append(val, addr.String())
-			}
-			msg.headerCount += mw.writeHeader(Header(to), val...)
-		}
-	}
+// Set the rest of the address headers
 
-	if msg.hasSMIME() && !msg.isSMIMEInProgress() {
-		boundary, err := randomBoundary()
-		if err != nil {
-			mw.err = err
-			return
-		}
-		mw.startMP(msg, MIMESMIMESigned, boundary)
-		mw.writeString(DoubleNewLine)
-	}
-	if msg.hasMixed() {
-		boundary := mw.getMultipartBoundary(msg, MIMEMixed)
-		boundary = mw.startMP(msg, MIMEMixed, boundary)
-		msg.multiPartBoundary[MIMEMixed] = boundary
-		if mw.depth == 1 {
-			mw.writeString(DoubleNewLine)
-		}
-	}
-	if msg.hasRelated() {
-		boundary := mw.getMultipartBoundary(msg, MIMERelated)
-		boundary = mw.startMP(msg, MIMERelated, boundary)
-		msg.multiPartBoundary[MIMERelated] = boundary
-		if mw.depth == 1 {
-			mw.writeString(DoubleNewLine)
-		}
-	}
-	if msg.hasAlt() {
-		boundary := mw.getMultipartBoundary(msg, MIMEAlternative)
-		boundary = mw.startMP(msg, MIMEAlternative, boundary)
-		msg.multiPartBoundary[MIMEAlternative] = boundary
-		if mw.depth == 1 {
-			mw.writeString(DoubleNewLine)
-		}
-	}
-	if msg.hasPGPType() {
-		switch msg.pgptype {
-		case PGPEncrypt:
-			mw.startMP(msg, `encrypted; protocol="application/pgp-encrypted"`,
-				msg.boundary)
-		case PGPSignature:
-			mw.startMP(msg, `signed; protocol="application/pgp-signature";`,
-				msg.boundary)
-		default:
-		}
-		mw.writeString(DoubleNewLine)
-	}
+// Add embeds
 
-	for _, part := range msg.parts {
-		if !part.isDeleted && !part.smime {
-			mw.writePart(part, msg.charset)
-		}
-	}
-
-	if msg.hasAlt() {
-		mw.stopMP()
-	}
-
-	// Add embeds
-	mw.addFiles(msg.embeds, false)
-	if msg.hasRelated() {
-		mw.stopMP()
-	}
-
-	// Add attachments
-	mw.addFiles(msg.attachments, true)
-	if msg.hasMixed() {
-		mw.stopMP()
-	}
-
-	if msg.hasSMIME() && !msg.isSMIMEInProgress() {
-		for _, part := range msg.parts {
-			if part.smime {
-				mw.writePart(part, msg.charset)
-			}
-		}
-		mw.stopMP()
-	}
-}
+// Add attachments
 
 // writeGenHeader writes out all generic headers to the msgWriter.
 //
@@ -216,17 +98,7 @@ func (mw *msgWriter) writeMsg(msg *Msg) {
 //
 // Parameters:
 //   - msg: The Msg object containing the headers to be written.
-func (mw *msgWriter) writeGenHeader(msg *Msg) {
-	keys := make([]string, 0, len(msg.genHeader))
-	for key := range msg.genHeader {
-		keys = append(keys, string(key))
-	}
-
-	sort.Strings(keys)
-	for _, key := range keys {
-		msg.headerCount += mw.writeHeader(Header(key), msg.genHeader[Header(key)]...)
-	}
-}
+func (mw *msgWriter) writeGenHeader(msg *Msg) { _ = "STUB: not implemented"; return }
 
 // writePreformattedGenHeader writes out all preformatted generic headers to the msgWriter.
 //
@@ -235,13 +107,7 @@ func (mw *msgWriter) writeGenHeader(msg *Msg) {
 //
 // Parameters:
 //   - msg: The Msg object containing the preformatted headers to be written.
-func (mw *msgWriter) writePreformattedGenHeader(msg *Msg) {
-	for key, val := range msg.preformHeader {
-		line := fmt.Sprintf("%s: %s%s", key, val, SingleNewLine)
-		mw.writeString(line)
-		msg.headerCount += strings.Count(line, SingleNewLine)
-	}
-}
+func (mw *msgWriter) writePreformattedGenHeader(msg *Msg) { _ = "STUB: not implemented"; return }
 
 // startMP writes a multipart beginning.
 //
@@ -261,39 +127,17 @@ func (mw *msgWriter) writePreformattedGenHeader(msg *Msg) {
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc2046
 func (mw *msgWriter) startMP(msg *Msg, mimeType MIMEType, boundary string) string {
-	multiPartWriter := multipart.NewWriter(mw)
-	if boundary != "" {
-		mw.err = multiPartWriter.SetBoundary(boundary)
-	}
-
-	contentType := fmt.Sprintf("multipart/%s;\r\n boundary=%s", mimeType,
-		multiPartWriter.Boundary())
-	mw.multiPartWriter[mw.depth] = multiPartWriter
-
-	// Do not write Content-Type if the header was already written as part of genHeaders.
-	if _, ok := msg.genHeader[HeaderContentType]; !ok {
-		if mw.depth == 0 {
-			mw.writeString(fmt.Sprintf("%s: %s", HeaderContentType, contentType))
-		}
-		if mw.depth > 0 {
-			mw.newPart(map[string][]string{"Content-Type": {contentType}})
-		}
-	}
-
-	mw.depth++
-	return multiPartWriter.Boundary()
+	_ = "STUB: not implemented"
+	return ""
 }
+
+// Do not write Content-Type if the header was already written as part of genHeaders.
 
 // stopMP closes the multipart.
 //
 // This function closes the current multipart writer if there is an active multipart structure.
 // It decreases the depth level of multipart nesting.
-func (mw *msgWriter) stopMP() {
-	if mw.depth > 0 {
-		mw.err = mw.multiPartWriter[mw.depth-1].Close()
-		mw.depth--
-	}
-}
+func (mw *msgWriter) stopMP() { _ = "STUB: not implemented"; return }
 
 // getMultipartBoundary returns the appropriate multipart boundary for the given MIME type.
 //
@@ -308,12 +152,7 @@ func (mw *msgWriter) stopMP() {
 // Returns:
 //   - A string representing the multipart boundary, or an empty string if none is found.
 func (mw *msgWriter) getMultipartBoundary(msg *Msg, mimetype MIMEType) string {
-	if msg.boundary != "" {
-		return msg.boundary
-	}
-	if msg.multiPartBoundary[mimetype] != "" {
-		return msg.multiPartBoundary[mimetype]
-	}
+	_ = "STUB: not implemented"
 	return ""
 }
 
@@ -328,63 +167,7 @@ func (mw *msgWriter) getMultipartBoundary(msg *Msg, mimetype MIMEType) string {
 // Parameters:
 //   - files: A slice of File objects to be added to the mail body.
 //   - isAttachment: A boolean indicating whether the files are attachments (true) or embeds (false).
-func (mw *msgWriter) addFiles(files []*File, isAttachment bool) {
-	for _, file := range files {
-		encoding := EncodingB64
-		if _, ok := file.getHeader(HeaderContentType); !ok {
-			mimeType := mime.TypeByExtension(filepath.Ext(file.Name))
-			if mimeType == "" {
-				mimeType = "application/octet-stream"
-			}
-			if file.ContentType != "" {
-				mimeType = string(file.ContentType)
-			}
-			file.setHeader(HeaderContentType, fmt.Sprintf(`%s; name="%s"`, mimeType,
-				mw.encoder.Encode(mw.charset.String(), sanitizeFilename(file.Name))))
-		}
-
-		if _, ok := file.getHeader(HeaderContentTransferEnc); !ok {
-			if file.Enc != "" {
-				encoding = file.Enc
-			}
-			file.setHeader(HeaderContentTransferEnc, string(encoding))
-		}
-
-		if file.Desc != "" {
-			if _, ok := file.getHeader(HeaderContentDescription); !ok {
-				file.setHeader(HeaderContentDescription, mw.encoder.Encode(mw.charset.String(), file.Desc))
-			}
-		}
-
-		if _, ok := file.getHeader(HeaderContentDisposition); !ok {
-			disposition := "inline"
-			if isAttachment {
-				disposition = "attachment"
-			}
-			file.setHeader(HeaderContentDisposition, fmt.Sprintf(`%s; filename="%s"`,
-				disposition, mw.encoder.Encode(mw.charset.String(), sanitizeFilename(file.Name))))
-		}
-
-		if !isAttachment {
-			if _, ok := file.getHeader(HeaderContentID); !ok {
-				file.setHeader(HeaderContentID, fmt.Sprintf("<%s>", sanitizeFilename(file.Name)))
-			}
-		}
-		if mw.depth == 0 {
-			for header, val := range file.Header {
-				mw.writeHeader(Header(header), val...)
-			}
-			mw.writeString(SingleNewLine)
-		}
-		if mw.depth > 0 {
-			mw.newPart(file.Header)
-		}
-
-		if mw.err == nil {
-			mw.writeBody(file.Writer, encoding)
-		}
-	}
-}
+func (mw *msgWriter) addFiles(files []*File, isAttachment bool) { _ = "STUB: not implemented"; return }
 
 // newPart creates a new MIME multipart io.Writer and sets the partWriter to it.
 //
@@ -394,9 +177,7 @@ func (mw *msgWriter) addFiles(files []*File, isAttachment bool) {
 //
 // Parameters:
 //   - header: A map containing the header fields and their corresponding values for the new part.
-func (mw *msgWriter) newPart(header map[string][]string) {
-	mw.partWriter, mw.err = mw.multiPartWriter[mw.depth-1].CreatePart(header)
-}
+func (mw *msgWriter) newPart(header map[string][]string) { _ = "STUB: not implemented"; return }
 
 // writePart writes the corresponding part to the Msg body.
 //
@@ -409,34 +190,7 @@ func (mw *msgWriter) newPart(header map[string][]string) {
 // Parameters:
 //   - part: The Part object containing the data to be written.
 //   - charset: The Charset used as a fallback if the part does not specify one.
-func (mw *msgWriter) writePart(part *Part, charset Charset) {
-	partCharset := part.charset
-	if partCharset.String() == "" {
-		partCharset = charset
-	}
-
-	contentType := fmt.Sprintf("%s; charset=%s", part.contentType, partCharset)
-	if part.smime {
-		contentType = part.contentType.String()
-	}
-	contentTransferEnc := part.encoding.String()
-
-	if mw.depth == 0 {
-		mw.writeHeader(HeaderContentTransferEnc, contentTransferEnc)
-		mw.writeHeader(HeaderContentType, contentType)
-		mw.writeString(SingleNewLine)
-	}
-	if mw.depth > 0 {
-		mimeHeader := textproto.MIMEHeader{}
-		if part.description != "" {
-			mimeHeader.Add(string(HeaderContentDescription), part.description)
-		}
-		mimeHeader.Add(string(HeaderContentTransferEnc), contentTransferEnc)
-		mimeHeader.Add(string(HeaderContentType), contentType)
-		mw.newPart(mimeHeader)
-	}
-	mw.writeBody(part.writeFunc, part.encoding)
-}
+func (mw *msgWriter) writePart(part *Part, charset Charset) { _ = "STUB: not implemented"; return }
 
 // writeString writes a string into the msgWriter's io.Writer interface.
 //
@@ -446,14 +200,7 @@ func (mw *msgWriter) writePart(part *Part, charset Charset) {
 //
 // Parameters:
 //   - s: The string to be written.
-func (mw *msgWriter) writeString(s string) {
-	if mw.err != nil {
-		return
-	}
-	var n int
-	n, mw.err = io.WriteString(mw.writer, s)
-	mw.bytesWritten += int64(n)
-}
+func (mw *msgWriter) writeString(s string) { _ = "STUB: not implemented"; return }
 
 // writeHeader writes a header into the msgWriter's io.Writer.
 //
@@ -466,41 +213,8 @@ func (mw *msgWriter) writeString(s string) {
 //   - key: The Header key to be written.
 //   - values: A variadic parameter representing the values associated with the header.
 func (mw *msgWriter) writeHeader(key Header, values ...string) int {
-	lines := 0
-	buffer := strings.Builder{}
-	charLength := MaxHeaderLength - 2
-	buffer.WriteString(string(key))
-	charLength -= len(key)
-	if len(values) == 0 {
-		buffer.WriteString(":\r\n")
-		return lines + 1
-	}
-	buffer.WriteString(": ")
-	charLength -= 2
-
-	fullValueStr := strings.Join(values, ", ")
-	words := strings.Split(fullValueStr, " ")
-	for i, val := range words {
-		if charLength-len(val) <= 1 {
-			buffer.WriteString(fmt.Sprintf("%s ", SingleNewLine))
-			charLength = MaxHeaderLength - 3
-		}
-		buffer.WriteString(val)
-		if i < len(words)-1 {
-			buffer.WriteString(" ")
-			charLength -= 1
-		}
-		charLength -= len(val)
-	}
-
-	bufferString := buffer.String()
-	bufferString = strings.ReplaceAll(bufferString, fmt.Sprintf(" %s", SingleNewLine),
-		SingleNewLine)
-	mw.writeString(bufferString)
-	mw.writeString("\r\n")
-
-	lines += strings.Count(bufferString, SingleNewLine) + 1
-	return lines
+	_ = "STUB: not implemented"
+	return 0
 }
 
 // writeBody writes an io.Reader into an io.Writer using the provided Encoding.
@@ -515,68 +229,12 @@ func (mw *msgWriter) writeHeader(key Header, values ...string) int {
 //   - writeFunc: A function that writes the body content to the given io.Writer.
 //   - encoding: The encoding type to use when writing the content (e.g., base64, quoted-printable).
 func (mw *msgWriter) writeBody(writeFunc func(io.Writer) (int64, error), encoding Encoding) {
-	var writer io.Writer
-	var encodedWriter io.WriteCloser
-	var n int64
-	var err error
-	if mw.depth == 0 {
-		writer = mw.writer
-	}
-	if mw.depth > 0 {
-		writer = mw.partWriter
-	}
-	if writer == nil {
-		return
-	}
-	writeBuffer := bytes.Buffer{}
-	lineBreaker := base64LineBreaker{}
-	lineBreaker.out = &writeBuffer
-
-	switch encoding {
-	case EncodingQP:
-		encodedWriter = quotedprintable.NewWriter(&writeBuffer)
-	case EncodingB64:
-		encodedWriter = base64.NewEncoder(base64.StdEncoding, &lineBreaker)
-	case NoEncoding:
-		_, err = writeFunc(&writeBuffer)
-		if err != nil {
-			mw.err = fmt.Errorf("bodyWriter function: %w", err)
-		}
-		n, err = io.Copy(writer, &writeBuffer)
-		if err != nil && mw.err == nil {
-			mw.err = fmt.Errorf("bodyWriter io.Copy: %w", err)
-		}
-		if mw.depth == 0 {
-			mw.bytesWritten += n
-		}
-		return
-	default:
-		encodedWriter = quotedprintable.NewWriter(writer)
-	}
-
-	_, err = writeFunc(encodedWriter)
-	if err != nil {
-		mw.err = fmt.Errorf("bodyWriter function: %w", err)
-	}
-	err = encodedWriter.Close()
-	if err != nil && mw.err == nil {
-		mw.err = fmt.Errorf("bodyWriter close encoded writer: %w", err)
-	}
-	err = lineBreaker.Close()
-	if err != nil && mw.err == nil {
-		mw.err = fmt.Errorf("bodyWriter close linebreaker: %w", err)
-	}
-	n, err = io.Copy(writer, &writeBuffer)
-	if err != nil && mw.err == nil {
-		mw.err = fmt.Errorf("bodyWriter io.Copy: %w", err)
-	}
-
-	// Since the part writer uses the WriteTo() method, we don't need to add the
-	// bytes twice
-	if mw.depth == 0 {
-		mw.bytesWritten += n
-	}
+	_ = "STUB: not implemented"
+	return
 }
+
+// Since the part writer uses the WriteTo() method, we don't need to add the
+// bytes twice
 
 // sanitizeFilename sanitizes a given filename string by replacing specific unwanted characters with
 // an underscore ('_').
@@ -593,17 +251,6 @@ func (mw *msgWriter) writeBody(writeFunc func(io.Writer) (int64, error), encodin
 //
 // Returns:
 //   - A string representing the sanitized version of the filename
-func sanitizeFilename(input string) string {
-	var sanitized strings.Builder
-	for i := 0; i < len(input); i++ {
-		// We do not allow control characters in file names.
-		if input[i] < 32 || input[i] == 34 || input[i] == 47 || input[i] == 58 ||
-			input[i] == 60 || input[i] == 62 || input[i] == 63 || input[i] == 92 ||
-			input[i] == 124 || input[i] == 127 {
-			sanitized.WriteRune('_')
-			continue
-		}
-		sanitized.WriteByte(input[i])
-	}
-	return sanitized.String()
-}
+func sanitizeFilename(input string) string { _ = "STUB: not implemented"; return "" }
+
+// We do not allow control characters in file names.

@@ -5,7 +5,6 @@
 package mail
 
 import (
-	"errors"
 	"io"
 )
 
@@ -40,52 +39,13 @@ type base64LineBreaker struct {
 //   - numBytes: The number of bytes written.
 //   - err: An error if one occurred during the write operation.
 func (l *base64LineBreaker) Write(data []byte) (numBytes int, err error) {
-	if l.out == nil {
-		err = errors.New("no io.Writer set for base64LineBreaker")
-		return numBytes, err
-	}
-
-	written := 0
-	for len(data) > 0 {
-		space := MaxBodyLength - l.used
-		if space == 0 {
-			// buffer full, flush it
-			_, err = l.out.Write(l.line[0:l.used])
-			if err != nil {
-				return written, err
-			}
-			_, err = l.out.Write(newlineBytes)
-			if err != nil {
-				return written, err
-			}
-			l.used = 0
-			space = MaxBodyLength
-		}
-
-		if len(data) <= space {
-			copy(l.line[l.used:], data)
-			l.used += len(data)
-			written += len(data)
-			break
-		}
-
-		// Fill the buffer and flush
-		copy(l.line[l.used:], data[:space])
-		l.used = MaxBodyLength
-		_, err = l.out.Write(l.line[0:l.used])
-		if err != nil {
-			return written, err
-		}
-		_, err = l.out.Write(newlineBytes)
-		if err != nil {
-			return written, err
-		}
-		l.used = 0
-		written += space
-		data = data[space:]
-	}
-	return written, nil
+	_ = "STUB: not implemented"
+	return 0, nil
 }
+
+// buffer full, flush it
+
+// Fill the buffer and flush
 
 // Close finalizes the base64LineBreaker, writing any remaining buffered data and appending a newline.
 //
@@ -95,14 +55,4 @@ func (l *base64LineBreaker) Write(data []byte) (numBytes int, err error) {
 //
 // Returns:
 //   - err: An error if one occurred during the final write operation.
-func (l *base64LineBreaker) Close() (err error) {
-	if l.used > 0 {
-		_, err = l.out.Write(l.line[0:l.used])
-		if err != nil {
-			return err
-		}
-		_, err = l.out.Write(newlineBytes)
-	}
-
-	return err
-}
+func (l *base64LineBreaker) Close() (err error) { _ = "STUB: not implemented"; return nil }

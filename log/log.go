@@ -53,28 +53,10 @@ type Logger interface {
 }
 
 // directionPrefix will return a prefix string depending on the Direction.
-func (l Log) directionPrefix() string {
-	p := "C <-- S:"
-	if l.Direction == DirClientToServer {
-		p = "C --> S:"
-	}
-	return p
-}
+func (l Log) directionPrefix() string { _ = "STUB: not implemented"; return "" }
 
 // directionFrom will return a from direction string depending on the Direction.
-func (l Log) directionFrom() string {
-	p := "server"
-	if l.Direction == DirClientToServer {
-		p = "client"
-	}
-	return p
-}
+func (l Log) directionFrom() string { _ = "STUB: not implemented"; return "" }
 
 // directionTo will return a to direction string depending on the Direction.
-func (l Log) directionTo() string {
-	p := "client"
-	if l.Direction == DirClientToServer {
-		p = "server"
-	}
-	return p
-}
+func (l Log) directionTo() string { _ = "STUB: not implemented"; return "" }

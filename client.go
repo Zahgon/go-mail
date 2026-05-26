@@ -8,10 +8,7 @@ import (
 	"context"
 	"crypto/tls"
 	"errors"
-	"fmt"
 	"net"
-	"os"
-	"strings"
 	"sync"
 	"time"
 
@@ -284,44 +281,17 @@ var (
 //   - A pointer to the initialized Client.
 //   - An error if any critical default values are missing or options fail to apply.
 func NewClient(host string, opts ...Option) (*Client, error) {
-	c := &Client{
-		ErrorHandlerRegistry: smtp.NewErrorHandlerRegistry(),
-		smtpAuthType:         SMTPAuthNoAuth,
-		connTimeout:          DefaultTimeout,
-		host:                 host,
-		port:                 DefaultPort,
-		tlsconfig:            &tls.Config{ServerName: host, MinVersion: DefaultTLSMinVersion},
-		tlspolicy:            DefaultTLSPolicy,
-	}
-
-	// Set default HELO/EHLO hostname
-	if err := c.setDefaultHelo(); err != nil {
-		return c, err
-	}
-
-	// Override defaults with optionally provided Option functions
-	for _, opt := range opts {
-		if opt == nil {
-			continue
-		}
-		if err := opt(c); err != nil {
-			return c, fmt.Errorf("failed to apply option: %w", err)
-		}
-	}
-
-	// We allow connecting to a UNIX Domain Socket
-	if strings.HasPrefix(c.host, "unix://") {
-		c.useUnixSocket = true
-		c.host = strings.TrimPrefix(c.host, "unix://")
-	}
-
-	// Some settings in a Client cannot be empty/unset
-	if c.host == "" {
-		return c, ErrNoHostname
-	}
-
-	return c, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// Set default HELO/EHLO hostname
+
+// Override defaults with optionally provided Option functions
+
+// We allow connecting to a UNIX Domain Socket
+
+// Some settings in a Client cannot be empty/unset
 
 // WithPort sets the port number for the Client and overrides the default port.
 //
@@ -334,15 +304,7 @@ func NewClient(host string, opts ...Option) (*Client, error) {
 // Returns:
 //   - An Option function that applies the port setting to the Client.
 //   - An error if the port number is outside the valid range.
-func WithPort(port int) Option {
-	return func(c *Client) error {
-		if port < 1 || port > 65535 {
-			return ErrInvalidPort
-		}
-		c.port = port
-		return nil
-	}
-}
+func WithPort(port int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithTimeout sets the connection timeout for the Client and overrides the default timeout.
 //
@@ -355,15 +317,7 @@ func WithPort(port int) Option {
 // Returns:
 //   - An Option function that applies the timeout setting to the Client.
 //   - An error if the timeout duration is invalid.
-func WithTimeout(timeout time.Duration) Option {
-	return func(c *Client) error {
-		if timeout <= 0 {
-			return ErrInvalidTimeout
-		}
-		c.connTimeout = timeout
-		return nil
-	}
-}
+func WithTimeout(timeout time.Duration) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithSSL enables implicit SSL/TLS for the Client.
 //
@@ -371,12 +325,7 @@ func WithTimeout(timeout time.Duration) Option {
 //
 // Returns:
 //   - An Option function that enables SSL/TLS for the Client.
-func WithSSL() Option {
-	return func(c *Client) error {
-		c.useSSL = true
-		return nil
-	}
-}
+func WithSSL() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithSSLPort enables implicit SSL/TLS with an optional fallback for the Client. The correct port is
 // automatically set.
@@ -391,12 +340,7 @@ func WithSSL() Option {
 //
 // Returns:
 //   - An Option function that enables SSL/TLS and configures the fallback mechanism for the Client.
-func WithSSLPort(fallback bool) Option {
-	return func(c *Client) error {
-		c.SetSSLPort(true, fallback)
-		return nil
-	}
-}
+func WithSSLPort(fallback bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithDebugLog enables debug logging for the Client.
 //
@@ -408,12 +352,7 @@ func WithSSLPort(fallback bool) Option {
 //
 // Returns:
 //   - An Option function that enables debug logging for the Client.
-func WithDebugLog() Option {
-	return func(c *Client) error {
-		c.useDebugLog = true
-		return nil
-	}
-}
+func WithDebugLog() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithLogger defines a custom logger for the Client.
 //
@@ -425,12 +364,7 @@ func WithDebugLog() Option {
 //
 // Returns:
 //   - An Option function that sets the custom logger for the Client.
-func WithLogger(logger log.Logger) Option {
-	return func(c *Client) error {
-		c.logger = logger
-		return nil
-	}
-}
+func WithLogger(logger log.Logger) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithHELO sets the HELO/EHLO string used by the Client.
 //
@@ -443,15 +377,7 @@ func WithLogger(logger log.Logger) Option {
 // Returns:
 //   - An Option function that sets the HELO/EHLO string for the Client.
 //   - An error if the provided HELO string is empty.
-func WithHELO(helo string) Option {
-	return func(c *Client) error {
-		if helo == "" {
-			return ErrInvalidHELO
-		}
-		c.helo = helo
-		return nil
-	}
-}
+func WithHELO(helo string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithTLSPolicy sets the TLSPolicy of the Client and overrides the DefaultTLSPolicy.
 //
@@ -464,12 +390,7 @@ func WithHELO(helo string) Option {
 //
 // Returns:
 //   - An Option function that sets the TLSPolicy for the Client.
-func WithTLSPolicy(policy TLSPolicy) Option {
-	return func(c *Client) error {
-		c.tlspolicy = policy
-		return nil
-	}
-}
+func WithTLSPolicy(policy TLSPolicy) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithTLSPortPolicy enables explicit TLS via STARTTLS for the Client using the provided TLSPolicy. The
 // correct port is automatically set.
@@ -485,12 +406,7 @@ func WithTLSPolicy(policy TLSPolicy) Option {
 //
 // Returns:
 //   - An Option function that sets the TLSPortPolicy for the Client.
-func WithTLSPortPolicy(policy TLSPolicy) Option {
-	return func(c *Client) error {
-		c.SetTLSPortPolicy(policy)
-		return nil
-	}
-}
+func WithTLSPortPolicy(policy TLSPolicy) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithTLSConfig sets the tls.Config for the Client and overrides the default configuration.
 //
@@ -503,15 +419,7 @@ func WithTLSPortPolicy(policy TLSPolicy) Option {
 // Returns:
 //   - An Option function that sets the tls.Config for the Client.
 //   - An error if the provided tls.Config is invalid.
-func WithTLSConfig(tlsconfig *tls.Config) Option {
-	return func(c *Client) error {
-		if tlsconfig == nil {
-			return ErrInvalidTLSConfig
-		}
-		c.tlsconfig = tlsconfig
-		return nil
-	}
-}
+func WithTLSConfig(tlsconfig *tls.Config) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithSMTPAuth configures the Client to use the specified SMTPAuthType for SMTP authentication.
 //
@@ -522,12 +430,7 @@ func WithTLSConfig(tlsconfig *tls.Config) Option {
 //
 // Returns:
 //   - An Option function that configures the Client to use the specified SMTPAuthType.
-func WithSMTPAuth(authtype SMTPAuthType) Option {
-	return func(c *Client) error {
-		c.smtpAuthType = authtype
-		return nil
-	}
-}
+func WithSMTPAuth(authtype SMTPAuthType) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithSMTPAuthCustom sets a custom SMTP authentication mechanism for the Client.
 //
@@ -539,16 +442,7 @@ func WithSMTPAuth(authtype SMTPAuthType) Option {
 //
 // Returns:
 //   - An Option function that sets the custom SMTP authentication for the Client.
-func WithSMTPAuthCustom(smtpAuth smtp.Auth) Option {
-	return func(c *Client) error {
-		if smtpAuth == nil {
-			return ErrSMTPAuthMethodIsNil
-		}
-		c.smtpAuth = smtpAuth
-		c.smtpAuthType = SMTPAuthCustom
-		return nil
-	}
-}
+func WithSMTPAuthCustom(smtpAuth smtp.Auth) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithUsername sets the username that the Client will use for SMTP authentication.
 //
@@ -566,12 +460,7 @@ func WithSMTPAuthCustom(smtpAuth smtp.Auth) Option {
 //
 // Returns:
 //   - An Option function that sets the username for the Client.
-func WithUsername(username string) Option {
-	return func(c *Client) error {
-		c.user = username
-		return nil
-	}
-}
+func WithUsername(username string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithPassword sets the password that the Client will use for SMTP authentication.
 //
@@ -589,12 +478,7 @@ func WithUsername(username string) Option {
 //
 // Returns:
 //   - An Option function that sets the password for the Client.
-func WithPassword(password string) Option {
-	return func(c *Client) error {
-		c.pass = password
-		return nil
-	}
-}
+func WithPassword(password string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithDSN enables DSN (Delivery Status Notifications) for the Client as described in RFC 1891.
 //
@@ -607,14 +491,7 @@ func WithPassword(password string) Option {
 //
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc1891
-func WithDSN() Option {
-	return func(c *Client) error {
-		c.requestDSN = true
-		c.dsnReturnType = DSNMailReturnFull
-		c.dsnRcptNotifyType = []string{string(DSNRcptNotifyFailure), string(DSNRcptNotifySuccess)}
-		return nil
-	}
-}
+func WithDSN() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithDSNMailReturnType enables DSN (Delivery Status Notifications) for the Client as described in RFC 1891.
 //
@@ -632,18 +509,8 @@ func WithDSN() Option {
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc1891
 func WithDSNMailReturnType(option DSNMailReturnOption) Option {
-	return func(c *Client) error {
-		switch option {
-		case DSNMailReturnHeadersOnly:
-		case DSNMailReturnFull:
-		default:
-			return ErrInvalidDSNMailReturnOption
-		}
-
-		c.requestDSN = true
-		c.dsnReturnType = option
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 // WithDSNRcptNotifyType enables DSN (Delivery Status Notifications) for the Client as described in RFC 1891.
@@ -663,34 +530,8 @@ func WithDSNMailReturnType(option DSNMailReturnOption) Option {
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc1891
 func WithDSNRcptNotifyType(opts ...DSNRcptNotifyOption) Option {
-	return func(c *Client) error {
-		var rcptOpts []string
-		var ns, nns bool
-		if len(opts) > 0 {
-			for _, opt := range opts {
-				switch opt {
-				case DSNRcptNotifyNever:
-					ns = true
-				case DSNRcptNotifySuccess:
-					nns = true
-				case DSNRcptNotifyFailure:
-					nns = true
-				case DSNRcptNotifyDelay:
-					nns = true
-				default:
-					return ErrInvalidDSNRcptNotifyOption
-				}
-				rcptOpts = append(rcptOpts, string(opt))
-			}
-		}
-		if ns && nns {
-			return ErrInvalidDSNRcptNotifyCombination
-		}
-
-		c.requestDSN = true
-		c.dsnRcptNotifyType = rcptOpts
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 // WithoutNoop indicates that the Client should skip the "NOOP" command during the dial.
@@ -700,12 +541,7 @@ func WithDSNRcptNotifyType(opts ...DSNRcptNotifyOption) Option {
 //
 // Returns:
 //   - An Option function that configures the Client to skip the "NOOP" command.
-func WithoutNoop() Option {
-	return func(c *Client) error {
-		c.noNoop = true
-		return nil
-	}
-}
+func WithoutNoop() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithDialContextFunc sets the provided DialContextFunc as the DialContext for connecting to the SMTP server.
 //
@@ -718,13 +554,8 @@ func WithoutNoop() Option {
 // Returns:
 //   - An Option function that sets the custom DialContextFunc for the Client.
 func WithDialContextFunc(dialCtxFunc DialContextFunc) Option {
-	return func(c *Client) error {
-		if dialCtxFunc == nil {
-			return ErrDialContextFuncIsNil
-		}
-		c.dialContextFunc = dialCtxFunc
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
 // WithLogAuthData enables logging of authentication data.
@@ -736,12 +567,7 @@ func WithDialContextFunc(dialCtxFunc DialContextFunc) Option {
 //
 // Returns:
 //   - An Option function that configures the Client to enable authentication data logging.
-func WithLogAuthData() Option {
-	return func(c *Client) error {
-		c.logAuthData = true
-		return nil
-	}
-}
+func WithLogAuthData() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // WithoutSMTPUTF8 forces the SMTP client to skip the SMTPUTF8 extension in the "MAIL FROM" command, even if
 // the server supports it.
@@ -750,12 +576,7 @@ func WithLogAuthData() Option {
 //
 // Returns:
 //   - An Option function that configures the Client to skip SMTPUTF8 in the "MAIL FROM" command.
-func WithoutSMTPUTF8() Option {
-	return func(c *Client) error {
-		c.skipUTF8 = true
-		return nil
-	}
-}
+func WithoutSMTPUTF8() Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // TLSPolicy returns the TLSPolicy that is currently set on the Client as a string.
 //
@@ -763,9 +584,7 @@ func WithoutSMTPUTF8() Option {
 //
 // Returns:
 //   - A string representing the currently set TLSPolicy for the Client.
-func (c *Client) TLSPolicy() string {
-	return c.tlspolicy.String()
-}
+func (c *Client) TLSPolicy() string { _ = "STUB: not implemented"; return "" }
 
 // ServerAddr returns the server address that is currently set on the Client in the format "host:port".
 //
@@ -774,12 +593,7 @@ func (c *Client) TLSPolicy() string {
 //
 // Returns:
 //   - A string representing the server address in the format "host:port".
-func (c *Client) ServerAddr() string {
-	if c.useUnixSocket {
-		return c.host
-	}
-	return fmt.Sprintf("%s:%d", c.host, c.port)
-}
+func (c *Client) ServerAddr() string { _ = "STUB: not implemented"; return "" }
 
 // SetTLSPolicy sets or overrides the TLSPolicy currently configured on the Client with the given TLSPolicy.
 //
@@ -788,9 +602,7 @@ func (c *Client) ServerAddr() string {
 //
 // Parameters:
 //   - policy: The TLSPolicy to be set for the Client.
-func (c *Client) SetTLSPolicy(policy TLSPolicy) {
-	c.tlspolicy = policy
-}
+func (c *Client) SetTLSPolicy(policy TLSPolicy) { _ = "STUB: not implemented"; return }
 
 // SetTLSPortPolicy sets or overrides the TLSPolicy currently configured on the Client with the given TLSPolicy.
 // The correct port is automatically set based on the specified policy.
@@ -804,21 +616,7 @@ func (c *Client) SetTLSPolicy(policy TLSPolicy) {
 //
 // Parameters:
 //   - policy: The TLSPolicy to be set for the Client.
-func (c *Client) SetTLSPortPolicy(policy TLSPolicy) {
-	if c.port == DefaultPort {
-		c.port = DefaultPortTLS
-		c.fallbackPort = 0
-
-		if policy == TLSOpportunistic {
-			c.fallbackPort = DefaultPort
-		}
-		if policy == NoTLS {
-			c.port = DefaultPort
-		}
-	}
-
-	c.tlspolicy = policy
-}
+func (c *Client) SetTLSPortPolicy(policy TLSPolicy) { _ = "STUB: not implemented"; return }
 
 // SetSSL sets or overrides whether the Client should use implicit SSL/TLS.
 //
@@ -827,36 +625,25 @@ func (c *Client) SetTLSPortPolicy(policy TLSPolicy) {
 // Parameters:
 //   - ssl: A boolean value indicating whether to enable (true) or disable (false) implicit SSL/TLS.
 func (c *Client) SetSSL(ssl bool) {
-	c.useSSL = ssl
+	_ = "STUB: not implemented"
+
+	// SetSSLPort sets or overrides whether the Client should use implicit SSL/TLS with optional fallback.
+	// The correct port is automatically set.
+	//
+	// If ssl is set to true, the default port 25 will be overridden with port 465. If fallback is set to true
+	// and the SSL/TLS connection fails, the Client will attempt to connect on port 25 using an unencrypted
+	// connection.
+	//
+	// Note: If a different port has already been set using WithPort, that port takes precedence and is used
+	// to establish the SSL/TLS connection, skipping the automatic fallback mechanism.
+	//
+	// Parameters:
+	//   - ssl: A boolean value indicating whether to enable implicit SSL/TLS.
+	//   - fallback: A boolean value indicating whether to enable fallback to an unencrypted connection.
+	return
 }
 
-// SetSSLPort sets or overrides whether the Client should use implicit SSL/TLS with optional fallback.
-// The correct port is automatically set.
-//
-// If ssl is set to true, the default port 25 will be overridden with port 465. If fallback is set to true
-// and the SSL/TLS connection fails, the Client will attempt to connect on port 25 using an unencrypted
-// connection.
-//
-// Note: If a different port has already been set using WithPort, that port takes precedence and is used
-// to establish the SSL/TLS connection, skipping the automatic fallback mechanism.
-//
-// Parameters:
-//   - ssl: A boolean value indicating whether to enable implicit SSL/TLS.
-//   - fallback: A boolean value indicating whether to enable fallback to an unencrypted connection.
-func (c *Client) SetSSLPort(ssl bool, fallback bool) {
-	if c.port == DefaultPort {
-		if ssl {
-			c.port = DefaultPortSSL
-		}
-
-		c.fallbackPort = 0
-		if fallback {
-			c.fallbackPort = DefaultPort
-		}
-	}
-
-	c.useSSL = ssl
-}
+func (c *Client) SetSSLPort(ssl bool, fallback bool) { _ = "STUB: not implemented"; return }
 
 // SetDebugLog sets or overrides whether the Client is using debug logging. The debug logger will log incoming
 // and outgoing communication between the client and the server to log.Logger that is defined on the Client.
@@ -867,9 +654,7 @@ func (c *Client) SetSSLPort(ssl bool, fallback bool) {
 //
 // Parameters:
 //   - val: A boolean value indicating whether to enable (true) or disable (false) debug logging.
-func (c *Client) SetDebugLog(val bool) {
-	c.SetDebugLogWithSMTPClient(c.smtpClient, val)
-}
+func (c *Client) SetDebugLog(val bool) { _ = "STUB: not implemented"; return }
 
 // SetDebugLogWithSMTPClient sets or overrides whether the provided smtp.Client is using debug logging.
 // The debug logger will log incoming and outgoing communication between the client and the server to
@@ -883,12 +668,8 @@ func (c *Client) SetDebugLog(val bool) {
 //   - client: A pointer to the smtp.Client that handles the connection to the server.
 //   - val: A boolean value indicating whether to enable (true) or disable (false) debug logging.
 func (c *Client) SetDebugLogWithSMTPClient(client *smtp.Client, val bool) {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-	c.useDebugLog = val
-	if client != nil {
-		client.SetDebugLog(val)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetLogger sets or overrides the custom logger currently used by the Client. The logger must
@@ -899,9 +680,7 @@ func (c *Client) SetDebugLogWithSMTPClient(client *smtp.Client, val bool) {
 //
 // Parameters:
 //   - logger: A logger that satisfies the log.Logger interface to be set for the Client.
-func (c *Client) SetLogger(logger log.Logger) {
-	c.SetLoggerWithSMTPClient(c.smtpClient, logger)
-}
+func (c *Client) SetLogger(logger log.Logger) { _ = "STUB: not implemented"; return }
 
 // SetLoggerWithSMTPClient sets or overrides the custom logger currently used by the provided smtp.Client.
 // The logger must satisfy the log.Logger interface and is only utilized when debug logging is enabled on
@@ -913,12 +692,8 @@ func (c *Client) SetLogger(logger log.Logger) {
 //   - client: A pointer to the smtp.Client that handles the connection to the server.
 //   - logger: A logger that satisfies the log.Logger interface to be set for the Client.
 func (c *Client) SetLoggerWithSMTPClient(client *smtp.Client, logger log.Logger) {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-	c.logger = logger
-	if client != nil {
-		client.SetLogger(logger)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetTLSConfig sets or overrides the tls.Config currently configured for the Client with the
@@ -932,13 +707,7 @@ func (c *Client) SetLoggerWithSMTPClient(client *smtp.Client, logger log.Logger)
 //
 // Returns:
 //   - An error if the provided tls.Config is invalid or nil.
-func (c *Client) SetTLSConfig(tlsconfig *tls.Config) error {
-	if tlsconfig == nil {
-		return ErrInvalidTLSConfig
-	}
-	c.tlsconfig = tlsconfig
-	return nil
-}
+func (c *Client) SetTLSConfig(tlsconfig *tls.Config) error { _ = "STUB: not implemented"; return nil }
 
 // SetUsername sets or overrides the username that the Client will use for SMTP authentication.
 //
@@ -947,31 +716,32 @@ func (c *Client) SetTLSConfig(tlsconfig *tls.Config) error {
 // Parameters:
 //   - username: The username to be set for SMTP authentication.
 func (c *Client) SetUsername(username string) {
-	c.user = username
+	_ = "STUB: not implemented"
+
+	// SetPassword sets or overrides the password that the Client will use for SMTP authentication.
+	//
+	// This method updates the password used by the Client for authenticating with the SMTP server.
+	//
+	// Parameters:
+	//   - password: The password to be set for SMTP authentication.
+	return
 }
 
-// SetPassword sets or overrides the password that the Client will use for SMTP authentication.
-//
-// This method updates the password used by the Client for authenticating with the SMTP server.
-//
-// Parameters:
-//   - password: The password to be set for SMTP authentication.
 func (c *Client) SetPassword(password string) {
-	c.pass = password
+	_ = "STUB: not implemented"
+
+	// SetSMTPAuth sets or overrides the SMTPAuthType currently configured on the Client for SMTP
+	// authentication.
+	//
+	// This method updates the authentication type used by the Client for authenticating with the
+	// SMTP server and resets any custom SMTP authentication mechanism.
+	//
+	// Parameters:
+	//   - authtype: The SMTPAuthType to be set for the Client.
+	return
 }
 
-// SetSMTPAuth sets or overrides the SMTPAuthType currently configured on the Client for SMTP
-// authentication.
-//
-// This method updates the authentication type used by the Client for authenticating with the
-// SMTP server and resets any custom SMTP authentication mechanism.
-//
-// Parameters:
-//   - authtype: The SMTPAuthType to be set for the Client.
-func (c *Client) SetSMTPAuth(authtype SMTPAuthType) {
-	c.smtpAuthType = authtype
-	c.smtpAuth = nil
-}
+func (c *Client) SetSMTPAuth(authtype SMTPAuthType) { _ = "STUB: not implemented"; return }
 
 // SetSMTPAuthCustom sets or overrides the custom SMTP authentication mechanism currently
 // configured for the Client. The provided authentication mechanism must satisfy the
@@ -982,10 +752,7 @@ func (c *Client) SetSMTPAuth(authtype SMTPAuthType) {
 //
 // Parameters:
 //   - smtpAuth: The custom SMTP authentication mechanism to be set for the Client.
-func (c *Client) SetSMTPAuthCustom(smtpAuth smtp.Auth) {
-	c.smtpAuth = smtpAuth
-	c.smtpAuthType = SMTPAuthCustom
-}
+func (c *Client) SetSMTPAuthCustom(smtpAuth smtp.Auth) { _ = "STUB: not implemented"; return }
 
 // SetLogAuthData sets or overrides the logging of SMTP authentication data for the Client.
 //
@@ -996,9 +763,7 @@ func (c *Client) SetSMTPAuthCustom(smtpAuth smtp.Auth) {
 //
 // Parameters:
 //   - logAuth: Set wether or not to log SMTP authentication data for the Client.
-func (c *Client) SetLogAuthData(logAuth bool) {
-	c.logAuthData = logAuth
-}
+func (c *Client) SetLogAuthData(logAuth bool) { _ = "STUB: not implemented"; return }
 
 // DialWithContext establishes a connection to the server using the provided context.Context.
 //
@@ -1016,13 +781,7 @@ func (c *Client) SetLogAuthData(logAuth bool) {
 // Returns:
 //   - An error if the connection to the SMTP server fails or any subsequent command fails.
 func (c *Client) DialWithContext(ctxDial context.Context) error {
-	client, err := c.DialToSMTPClientWithContext(ctxDial)
-	if err != nil {
-		return err
-	}
-	c.mutex.Lock()
-	c.smtpClient = client
-	c.mutex.Unlock()
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1043,78 +802,11 @@ func (c *Client) DialWithContext(ctxDial context.Context) error {
 //   - A pointer to the initialized smtp.Client.
 //   - An error if the connection fails, the smtp.Client cannot be created, or any subsequent commands fail.
 func (c *Client) DialToSMTPClientWithContext(ctxDial context.Context) (*smtp.Client, error) {
-	c.mutex.RLock()
-	defer c.mutex.RUnlock()
-
-	ctx, cancel := context.WithDeadline(ctxDial, time.Now().Add(c.connTimeout))
-	defer cancel()
-
-	isEncrypted := false
-	dialContextFunc := c.dialContextFunc
-	if c.dialContextFunc == nil {
-		netDialer := net.Dialer{}
-		dialContextFunc = netDialer.DialContext
-		if c.useSSL {
-			tlsDialer := tls.Dialer{NetDialer: &netDialer, Config: c.tlsconfig}
-			isEncrypted = true
-			dialContextFunc = tlsDialer.DialContext
-		}
-	}
-
-	network := "tcp"
-	if c.useUnixSocket {
-		network = "unix"
-	}
-
-	connection, err := dialContextFunc(ctx, network, c.ServerAddr())
-	if err != nil && !c.useUnixSocket && c.fallbackPort != 0 {
-		// TODO: should we somehow log or append the previous error?
-		connection, err = dialContextFunc(ctx, "tcp", c.serverFallbackAddr())
-	}
-	if err != nil {
-		return nil, err
-	}
-
-	err = connection.SetDeadline(time.Now().Add(c.connTimeout))
-	if err != nil {
-		return nil, err
-	}
-
-	client, err := smtp.NewClient(connection, c.host)
-	if err != nil {
-		return nil, err
-	}
-	client.ErrorHandlerRegistry = c.ErrorHandlerRegistry
-
-	err = client.UpdateDeadline(c.connTimeout)
-	if err != nil {
-		return nil, err
-	}
-
-	if c.logger != nil {
-		client.SetLogger(c.logger)
-	}
-	if c.useDebugLog {
-		client.SetDebugLog(true)
-	}
-	if c.logAuthData {
-		client.SetLogAuthData()
-	}
-	client.SkipSMTPUTF8(c.skipUTF8)
-	if err = client.Hello(c.helo); err != nil {
-		return nil, err
-	}
-
-	if err = c.tls(client, &isEncrypted); err != nil {
-		return nil, err
-	}
-
-	if err = c.auth(client, isEncrypted); err != nil {
-		return nil, err
-	}
-
-	return client, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// TODO: should we somehow log or append the previous error?
 
 // Close terminates the connection to the SMTP server, returning an error if the disconnection
 // fails. If the connection is already closed, this method is a no-op and disregards any error.
@@ -1125,9 +817,7 @@ func (c *Client) DialToSMTPClientWithContext(ctxDial context.Context) (*smtp.Cli
 //
 // Returns:
 //   - An error if the disconnection fails; otherwise, returns nil.
-func (c *Client) Close() error {
-	return c.CloseWithSMTPClient(c.smtpClient)
-}
+func (c *Client) Close() error { _ = "STUB: not implemented"; return nil }
 
 // CloseWithSMTPClient terminates the connection of the provided smtp.Client to the SMTP server,
 // returning an error if the disconnection fails. If the connection is already closed, this
@@ -1143,13 +833,7 @@ func (c *Client) Close() error {
 // Returns:
 //   - An error if the disconnection fails; otherwise, returns nil.
 func (c *Client) CloseWithSMTPClient(client *smtp.Client) error {
-	if client == nil || !client.HasConnection() {
-		return nil
-	}
-	if err := client.Quit(); err != nil {
-		return fmt.Errorf("failed to close SMTP client: %w", err)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1162,9 +846,7 @@ func (c *Client) CloseWithSMTPClient(client *smtp.Client) error {
 // Returns:
 //   - An error if the connection check fails or if sending the RSET command fails;
 //     otherwise, returns nil.
-func (c *Client) Reset() error {
-	return c.ResetWithSMTPClient(c.smtpClient)
-}
+func (c *Client) Reset() error { _ = "STUB: not implemented"; return nil }
 
 // ResetWithSMTPClient sends an SMTP RSET command to the provided smtp.Client, to reset
 // the state of the current SMTP session.
@@ -1179,13 +861,7 @@ func (c *Client) Reset() error {
 // Returns:
 //   - An error if the connection check fails or if sending the RSET command fails; otherwise, returns nil.
 func (c *Client) ResetWithSMTPClient(client *smtp.Client) error {
-	if err := c.checkConn(client); err != nil {
-		return err
-	}
-	if err := client.Reset(); err != nil {
-		return fmt.Errorf("failed to send RSET to SMTP client: %w", err)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1201,10 +877,7 @@ func (c *Client) ResetWithSMTPClient(client *smtp.Client) error {
 //
 // Returns:
 //   - An error if the connection fails or if sending the messages fails; otherwise, returns nil.
-func (c *Client) DialAndSend(messages ...*Msg) error {
-	ctx := context.Background()
-	return c.DialAndSendWithContext(ctx, messages...)
-}
+func (c *Client) DialAndSend(messages ...*Msg) error { _ = "STUB: not implemented"; return nil }
 
 // DialAndSendWithContext establishes a connection to the SMTP server using DialWithContext
 // with the provided context.Context, then sends out the given Msg. After successful delivery,
@@ -1222,20 +895,7 @@ func (c *Client) DialAndSend(messages ...*Msg) error {
 //   - An error if the connection fails, if sending the messages fails, or if closing the
 //     connection fails; otherwise, returns nil.
 func (c *Client) DialAndSendWithContext(ctx context.Context, messages ...*Msg) (err error) {
-	client, err := c.DialToSMTPClientWithContext(ctx)
-	if err != nil {
-		return fmt.Errorf("dial failed: %w", err)
-	}
-	defer func() {
-		if closeErr := c.CloseWithSMTPClient(client); closeErr != nil {
-			err = errors.Join(err, fmt.Errorf("failed to close connection: %w", closeErr))
-		}
-	}()
-
-	if err = c.SendWithSMTPClient(client, messages...); err != nil {
-		return fmt.Errorf("send failed: %w", err)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1257,11 +917,7 @@ func (c *Client) DialAndSendWithContext(ctx context.Context, messages ...*Msg) (
 // Returns:
 //   - An error that represents the sending result, which may include multiple SendErrors if
 //     any occurred; otherwise, returns nil.
-func (c *Client) Send(messages ...*Msg) (returnErr error) {
-	c.sendMutex.Lock()
-	defer c.sendMutex.Unlock()
-	return c.SendWithSMTPClient(c.smtpClient, messages...)
-}
+func (c *Client) Send(messages ...*Msg) (returnErr error) { _ = "STUB: not implemented"; return nil }
 
 // SendWithSMTPClient attempts to send one or more Msg using a provided smtp.Client with an
 // established connection to the SMTP server. If the smtp.Client has no active connection to
@@ -1282,37 +938,8 @@ func (c *Client) Send(messages ...*Msg) (returnErr error) {
 //   - An error that represents the sending result, which may include multiple SendErrors if
 //     any occurred; otherwise, returns nil.
 func (c *Client) SendWithSMTPClient(client *smtp.Client, messages ...*Msg) (returnErr error) {
-	if client == nil {
-		return &SendError{
-			Reason: ErrConnCheck, errlist: []error{ErrClientIsNil}, isTemp: isTempError(ErrClientIsNil),
-			errcode: errorCode(ErrClientIsNil), enhancedStatusCode: enhancedStatusCode(ErrClientIsNil, false),
-		}
-	}
-
-	escSupport, _ := client.Extension("ENHANCEDSTATUSCODES")
-	if err := c.checkConn(client); err != nil {
-		return &SendError{
-			Reason: ErrConnCheck, errlist: []error{err}, isTemp: isTempError(err),
-			errcode: errorCode(err), enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-
-	var errs []error
-	defer func() {
-		returnErr = errors.Join(errs...)
-	}()
-
-	for id, message := range messages {
-		if message == nil {
-			continue
-		}
-		if sendErr := c.sendSingleMsg(client, message); sendErr != nil {
-			messages[id].sendError = sendErr
-			errs = append(errs, sendErr)
-		}
-	}
-
-	return returnErr
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // auth attempts to authenticate the client using SMTP AUTH mechanisms. It checks the connection,
@@ -1334,127 +961,14 @@ func (c *Client) SendWithSMTPClient(client *smtp.Client, messages ...*Msg) (retu
 // Returns:
 //   - An error if the connection check fails, if no supported authentication method is found,
 //     or if the authentication process fails.
-func (c *Client) auth(client *smtp.Client, isEnc bool) error {
-	var smtpAuth smtp.Auth
-	if c.smtpAuthType == SMTPAuthCustom {
-		smtpAuth = c.smtpAuth
-	}
-	if c.smtpAuth == nil && c.smtpAuthType != SMTPAuthNoAuth {
-		hasSMTPAuth, smtpAuthType := client.Extension("AUTH")
-		if !hasSMTPAuth {
-			return fmt.Errorf("server does not support SMTP AUTH")
-		}
-
-		authType := c.smtpAuthType
-		if c.smtpAuthType == SMTPAuthAutoDiscover {
-			discoveredType, err := c.authTypeAutoDiscover(smtpAuthType, isEnc)
-			if err != nil {
-				return err
-			}
-			authType = discoveredType
-		}
-
-		switch authType {
-		case SMTPAuthPlain:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthPlain)) {
-				return ErrPlainAuthNotSupported
-			}
-			smtpAuth = smtp.PlainAuth("", c.user, c.pass, c.host, false)
-		case SMTPAuthPlainNoEnc:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthPlain)) {
-				return ErrPlainAuthNotSupported
-			}
-			smtpAuth = smtp.PlainAuth("", c.user, c.pass, c.host, true)
-		case SMTPAuthLogin:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthLogin)) {
-				return ErrLoginAuthNotSupported
-			}
-			smtpAuth = smtp.LoginAuth(c.user, c.pass, c.host, false)
-		case SMTPAuthLoginNoEnc:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthLogin)) {
-				return ErrLoginAuthNotSupported
-			}
-			smtpAuth = smtp.LoginAuth(c.user, c.pass, c.host, true)
-		case SMTPAuthCramMD5:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthCramMD5)) {
-				return ErrCramMD5AuthNotSupported
-			}
-			smtpAuth = smtp.CRAMMD5Auth(c.user, c.pass)
-		case SMTPAuthXOAUTH2:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthXOAUTH2)) {
-				return ErrXOauth2AuthNotSupported
-			}
-			smtpAuth = smtp.XOAuth2Auth(c.user, c.pass)
-		case SMTPAuthSCRAMSHA1:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthSCRAMSHA1)) {
-				return ErrSCRAMSHA1AuthNotSupported
-			}
-			smtpAuth = smtp.ScramSHA1Auth(c.user, c.pass)
-		case SMTPAuthSCRAMSHA256:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthSCRAMSHA256)) {
-				return ErrSCRAMSHA256AuthNotSupported
-			}
-			smtpAuth = smtp.ScramSHA256Auth(c.user, c.pass)
-		case SMTPAuthSCRAMSHA1PLUS:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthSCRAMSHA1PLUS)) {
-				return ErrSCRAMSHA1PLUSAuthNotSupported
-			}
-			tlsConnState, err := client.GetTLSConnectionState()
-			if err != nil {
-				return err
-			}
-			smtpAuth = smtp.ScramSHA1PlusAuth(c.user, c.pass, tlsConnState)
-		case SMTPAuthSCRAMSHA256PLUS:
-			if !strings.Contains(smtpAuthType, string(SMTPAuthSCRAMSHA256PLUS)) {
-				return ErrSCRAMSHA256PLUSAuthNotSupported
-			}
-			tlsConnState, err := client.GetTLSConnectionState()
-			if err != nil {
-				return err
-			}
-			smtpAuth = smtp.ScramSHA256PlusAuth(c.user, c.pass, tlsConnState)
-		default:
-			return fmt.Errorf("unsupported SMTP AUTH type %q", c.smtpAuthType)
-		}
-	}
-
-	if smtpAuth != nil {
-		if err := client.Auth(smtpAuth); err != nil {
-			return fmt.Errorf("SMTP AUTH failed: %w", err)
-		}
-	}
-	return nil
-}
+func (c *Client) auth(client *smtp.Client, isEnc bool) error { _ = "STUB: not implemented"; return nil }
 
 func (c *Client) authTypeAutoDiscover(supported string, isEnc bool) (SMTPAuthType, error) {
-	if supported == "" {
-		return "", ErrNoSupportedAuthDiscovered
-	}
-	preferList := []SMTPAuthType{
-		SMTPAuthSCRAMSHA256PLUS, SMTPAuthSCRAMSHA256, SMTPAuthSCRAMSHA1PLUS, SMTPAuthSCRAMSHA1,
-		SMTPAuthCramMD5, SMTPAuthPlain, SMTPAuthLogin,
-	}
-	if !isEnc {
-		preferList = []SMTPAuthType{SMTPAuthSCRAMSHA256, SMTPAuthSCRAMSHA1, SMTPAuthCramMD5}
-	}
-	mechs := strings.Split(supported, " ")
-
-	for _, item := range preferList {
-		if sliceContains(mechs, string(item)) {
-			return item, nil
-		}
-	}
-	return "", ErrNoSupportedAuthDiscovered
+	_ = "STUB: not implemented"
+	return *new(SMTPAuthType), nil
 }
 
-func sliceContains(slice []string, item string) bool {
-	for _, s := range slice {
-		if s == item {
-			return true
-		}
-	}
-	return false
-}
+func sliceContains(slice []string, item string) bool { _ = "STUB: not implemented"; return false }
 
 // sendSingleMsg sends out a single message and returns an error if the transmission or
 // delivery fails. It is invoked by the public Send methods.
@@ -1472,106 +986,7 @@ func sliceContains(slice []string, item string) bool {
 // Returns:
 //   - An error if any part of the sending process fails; otherwise, returns nil.
 func (c *Client) sendSingleMsg(client *smtp.Client, message *Msg) error {
-	c.mutex.RLock()
-	defer c.mutex.RUnlock()
-	escSupport, _ := client.Extension("ENHANCEDSTATUSCODES")
-
-	if message.encoding == NoEncoding {
-		if ok, _ := client.Extension("8BITMIME"); !ok {
-			return &SendError{Reason: ErrNoUnencoded, isTemp: false, affectedMsg: message}
-		}
-	}
-	from, err := message.GetSender(false)
-	if err != nil {
-		return &SendError{
-			Reason: ErrGetSender, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-	rcpts, err := message.GetRecipients()
-	if err != nil {
-		return &SendError{
-			Reason: ErrGetRcpts, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-
-	if c.requestDSN {
-		if c.dsnReturnType != "" {
-			client.SetDSNMailReturnOption(string(c.dsnReturnType))
-		}
-	}
-	if err = client.Mail(from); err != nil {
-		retError := &SendError{
-			Reason: ErrSMTPMailFrom, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-		if resetSendErr := client.Reset(); resetSendErr != nil {
-			retError.errlist = append(retError.errlist, resetSendErr)
-		}
-		return retError
-	}
-	hasError := false
-	rcptSendErr := &SendError{affectedMsg: message}
-	rcptSendErr.errlist = make([]error, 0)
-	rcptSendErr.rcpt = make([]string, 0)
-	rcptNotifyOpt := strings.Join(c.dsnRcptNotifyType, ",")
-	client.SetDSNRcptNotifyOption(rcptNotifyOpt)
-	for _, rcpt := range rcpts {
-		if err = client.Rcpt(rcpt); err != nil {
-			rcptSendErr.Reason = ErrSMTPRcptTo
-			rcptSendErr.errlist = append(rcptSendErr.errlist, err)
-			rcptSendErr.rcpt = append(rcptSendErr.rcpt, rcpt)
-			rcptSendErr.isTemp = isTempError(err)
-			rcptSendErr.errcode = errorCode(err)
-			rcptSendErr.enhancedStatusCode = enhancedStatusCode(err, escSupport)
-			hasError = true
-		}
-	}
-	if hasError {
-		if resetSendErr := client.Reset(); resetSendErr != nil {
-			rcptSendErr.errlist = append(rcptSendErr.errlist, resetSendErr)
-		}
-		return rcptSendErr
-	}
-	writer, err := client.Data()
-	if err != nil {
-		return &SendError{
-			Reason: ErrSMTPData, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-	_, err = message.WriteTo(writer)
-	if err != nil {
-		return &SendError{
-			Reason: ErrWriteContent, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-	if err = writer.Close(); err != nil {
-		return &SendError{
-			Reason: ErrSMTPDataClose, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
-	if dc, ok := writer.(*smtp.DataCloser); ok {
-		message.serverResponse = dc.ServerResponse()
-	}
-	message.isDelivered = true
-
-	if err = c.ResetWithSMTPClient(client); err != nil {
-		return &SendError{
-			Reason: ErrSMTPReset, errlist: []error{err}, isTemp: isTempError(err),
-			affectedMsg: message, errcode: errorCode(err),
-			enhancedStatusCode: enhancedStatusCode(err, escSupport),
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -1587,28 +1002,7 @@ func (c *Client) sendSingleMsg(client *smtp.Client, message *Msg) error {
 // Returns:
 //   - An error if there is no active connection, if the NOOP command fails, or if extending
 //     the deadline fails; otherwise, returns nil.
-func (c *Client) checkConn(client *smtp.Client) error {
-	if client == nil {
-		return ErrNoActiveConnection
-	}
-	if !client.HasConnection() {
-		return ErrNoActiveConnection
-	}
-
-	c.mutex.RLock()
-	noNoop := c.noNoop
-	c.mutex.RUnlock()
-	if !noNoop {
-		if err := client.Noop(); err != nil {
-			return ErrNoActiveConnection
-		}
-	}
-
-	if err := client.UpdateDeadline(c.connTimeout); err != nil {
-		return ErrDeadlineExtendFailed
-	}
-	return nil
-}
+func (c *Client) checkConn(client *smtp.Client) error { _ = "STUB: not implemented"; return nil }
 
 // serverFallbackAddr returns the currently set combination of hostname and fallback port.
 //
@@ -1618,9 +1012,7 @@ func (c *Client) checkConn(client *smtp.Client) error {
 //
 // Returns:
 //   - A string representing the server address in the format "host:fallbackPort".
-func (c *Client) serverFallbackAddr() string {
-	return fmt.Sprintf("%s:%d", c.host, c.fallbackPort)
-}
+func (c *Client) serverFallbackAddr() string { _ = "STUB: not implemented"; return "" }
 
 // setDefaultHelo sets the HELO/EHLO hostname to the local machine's hostname.
 //
@@ -1630,14 +1022,7 @@ func (c *Client) serverFallbackAddr() string {
 //
 // Returns:
 //   - An error if there is a failure in reading the local hostname; otherwise, returns nil.
-func (c *Client) setDefaultHelo() error {
-	hostname, err := os.Hostname()
-	if err != nil {
-		return fmt.Errorf("failed to read local hostname: %w", err)
-	}
-	c.helo = hostname
-	return nil
-}
+func (c *Client) setDefaultHelo() error { _ = "STUB: not implemented"; return nil }
 
 // tls establishes a TLS connection based on the client's TLS policy and configuration.
 // Returns an error if no active connection exists or if a TLS error occurs.
@@ -1651,38 +1036,4 @@ func (c *Client) setDefaultHelo() error {
 // Returns:
 //   - An error if there is no active connection, if STARTTLS is required but not supported,
 //     or if there are issues during the TLS handshake; otherwise, returns nil.
-func (c *Client) tls(client *smtp.Client, isEnc *bool) error {
-	if !c.useSSL && c.tlspolicy != NoTLS {
-		hasStartTLS := false
-		extension, _ := client.Extension("STARTTLS")
-		if c.tlspolicy == TLSMandatory {
-			hasStartTLS = true
-			if !extension {
-				return fmt.Errorf("STARTTLS mode set to: %q, but target host does not support STARTTLS",
-					c.tlspolicy)
-			}
-		}
-		if c.tlspolicy == TLSOpportunistic {
-			if extension {
-				hasStartTLS = true
-			}
-		}
-		if hasStartTLS {
-			if err := client.StartTLS(c.tlsconfig); err != nil {
-				return err
-			}
-		}
-		tlsConnState, err := client.GetTLSConnectionState()
-		if err != nil {
-			switch {
-			case errors.Is(err, smtp.ErrNonTLSConnection):
-				*isEnc = false
-				return nil
-			default:
-				return fmt.Errorf("failed to get TLS connection state: %w", err)
-			}
-		}
-		*isEnc = tlsConnState.HandshakeComplete
-	}
-	return nil
-}
+func (c *Client) tls(client *smtp.Client, isEnc *bool) error { _ = "STUB: not implemented"; return nil }

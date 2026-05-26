@@ -37,11 +37,7 @@ type File struct {
 //
 // Returns:
 //   - A FileOption function that updates the File's "Content-ID" header.
-func WithFileContentID(id string) FileOption {
-	return func(f *File) {
-		f.Header.Set(HeaderContentID.String(), id)
-	}
-}
+func WithFileContentID(id string) FileOption { _ = "STUB: not implemented"; return *new(FileOption) }
 
 // WithFileName sets the name of a File to the provided value.
 //
@@ -52,11 +48,7 @@ func WithFileContentID(id string) FileOption {
 //
 // Returns:
 //   - A FileOption function that sets the File's name.
-func WithFileName(name string) FileOption {
-	return func(f *File) {
-		f.Name = name
-	}
-}
+func WithFileName(name string) FileOption { _ = "STUB: not implemented"; return *new(FileOption) }
 
 // WithFileDescription sets an optional description for the File, which is used in the Content-Description
 // header of the MIME output.
@@ -70,9 +62,8 @@ func WithFileName(name string) FileOption {
 // Returns:
 //   - A FileOption function that sets the File's description.
 func WithFileDescription(description string) FileOption {
-	return func(f *File) {
-		f.Desc = description
-	}
+	_ = "STUB: not implemented"
+	return *new(FileOption)
 }
 
 // WithFileEncoding sets the encoding type for a File.
@@ -90,12 +81,8 @@ func WithFileDescription(description string) FileOption {
 // Returns:
 //   - A FileOption function that sets the File's encoding.
 func WithFileEncoding(encoding Encoding) FileOption {
-	return func(f *File) {
-		if encoding == EncodingQP {
-			return
-		}
-		f.Enc = encoding
-	}
+	_ = "STUB: not implemented"
+	return *new(FileOption)
 }
 
 // WithFileContentType sets the content type of the File.
@@ -110,9 +97,8 @@ func WithFileEncoding(encoding Encoding) FileOption {
 // Returns:
 //   - A FileOption function that sets the File's content type.
 func WithFileContentType(contentType ContentType) FileOption {
-	return func(f *File) {
-		f.ContentType = contentType
-	}
+	_ = "STUB: not implemented"
+	return *new(FileOption)
 }
 
 // setHeader sets the value of a specified MIME header field for the File.
@@ -123,9 +109,7 @@ func WithFileContentType(contentType ContentType) FileOption {
 // Parameters:
 //   - header: The Header field to be updated.
 //   - value: A string representing the value to be set for the given header.
-func (f *File) setHeader(header Header, value string) {
-	f.Header.Set(string(header), value)
-}
+func (f *File) setHeader(header Header, value string) { _ = "STUB: not implemented"; return }
 
 // getHeader retrieves the value of the specified MIME header field.
 //
@@ -138,7 +122,4 @@ func (f *File) setHeader(header Header, value string) {
 // Returns:
 //   - A string containing the value of the header.
 //   - A boolean indicating whether the header was present (true) or not (false).
-func (f *File) getHeader(header Header) (string, bool) {
-	v := f.Header.Get(string(header))
-	return v, v != ""
-}
+func (f *File) getHeader(header Header) (string, bool) { _ = "STUB: not implemented"; return "", false }

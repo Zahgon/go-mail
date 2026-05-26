@@ -4,14 +4,6 @@
 
 package mail
 
-import (
-	"crypto/rand"
-	"encoding/binary"
-	"fmt"
-	"io"
-	"strings"
-)
-
 // Range of characters for the secure string generation
 const cr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-"
 
@@ -44,34 +36,7 @@ const (
 // Returns:
 //   - A randomly generated string.
 //   - An error if the random generation fails.
-func randomStringSecure(length int) (string, error) {
-	randString := strings.Builder{}
-	randString.Grow(length)
-	charRangeLength := len(cr)
-
-	randPool := make([]byte, 8)
-	_, err := rand.Read(randPool)
-	if err != nil {
-		return randString.String(), err
-	}
-	for idx, char, rest := length-1, binary.BigEndian.Uint64(randPool), letterIdxMax; idx >= 0; {
-		if rest == 0 {
-			_, err = rand.Read(randPool)
-			if err != nil {
-				return randString.String(), err
-			}
-			char, rest = binary.BigEndian.Uint64(randPool), letterIdxMax
-		}
-		if i := int(char & letterIdxMask); i < charRangeLength {
-			randString.WriteByte(cr[i])
-			idx--
-		}
-		char >>= letterIdxBits
-		rest--
-	}
-
-	return randString.String(), nil
-}
+func randomStringSecure(length int) (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // randomBoundary generates a random boundary string for use in MIME messages.
 //
@@ -81,11 +46,4 @@ func randomStringSecure(length int) (string, error) {
 // Returns:
 //   - A string containing the generated random boundary.
 //   - An error if reading from the random number generator fails.
-func randomBoundary() (string, error) {
-	var buf [30]byte
-	_, err := io.ReadFull(rand.Reader, buf[:])
-	if err != nil {
-		return "", fmt.Errorf("failed to read from rand.Reader: %w", err)
-	}
-	return fmt.Sprintf("%x", buf[:]), nil
-}
+func randomBoundary() (string, error) { _ = "STUB: not implemented"; return "", nil }

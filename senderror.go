@@ -4,13 +4,6 @@
 
 package mail
 
-import (
-	"errors"
-	"regexp"
-	"strconv"
-	"strings"
-)
-
 // List of SendError reasons
 const (
 	// ErrGetSender is returned if the Msg.GetSender method fails during a Client.Send
@@ -84,39 +77,7 @@ type SendErrReason int
 //
 // Returns:
 //   - A string representing the error message.
-func (e *SendError) Error() string {
-	if e.Reason > ErrAmbiguous {
-		return "unknown reason"
-	}
-
-	var errMessage strings.Builder
-	errMessage.WriteString(e.Reason.String())
-	if len(e.errlist) > 0 {
-		errMessage.WriteRune(':')
-		for i := range e.errlist {
-			errMessage.WriteRune(' ')
-			errMessage.WriteString(e.errlist[i].Error())
-			if i != len(e.errlist)-1 {
-				errMessage.WriteString(",")
-			}
-		}
-	}
-	if len(e.rcpt) > 0 {
-		errMessage.WriteString(", affected recipient(s): ")
-		for i := range e.rcpt {
-			errMessage.WriteString(e.rcpt[i])
-			if i != len(e.rcpt)-1 {
-				errMessage.WriteString(", ")
-			}
-		}
-	}
-	if e.affectedMsg != nil && e.affectedMsg.GetMessageID() != "" {
-		errMessage.WriteString(", affected message ID: ")
-		errMessage.WriteString(e.affectedMsg.GetMessageID())
-	}
-
-	return errMessage.String()
-}
+func (e *SendError) Error() string { _ = "STUB: not implemented"; return "" }
 
 // Is implements the errors.Is functionality and compares the SendErrReason.
 //
@@ -129,13 +90,7 @@ func (e *SendError) Error() string {
 //
 // Returns:
 //   - true if the errors have the same reason and temporary status, false otherwise.
-func (e *SendError) Is(errType error) bool {
-	var t *SendError
-	if errors.As(errType, &t) && t != nil {
-		return e.Reason == t.Reason && e.isTemp == t.isTemp
-	}
-	return false
-}
+func (e *SendError) Is(errType error) bool { _ = "STUB: not implemented"; return false }
 
 // IsTemp returns true if the delivery error is of a temporary nature and can be retried.
 //
@@ -144,12 +99,7 @@ func (e *SendError) Is(errType error) bool {
 //
 // Returns:
 //   - true if the error is temporary, false otherwise.
-func (e *SendError) IsTemp() bool {
-	if e == nil {
-		return false
-	}
-	return e.isTemp
-}
+func (e *SendError) IsTemp() bool { _ = "STUB: not implemented"; return false }
 
 // MessageID returns the message ID of the affected Msg that caused the error.
 //
@@ -158,12 +108,7 @@ func (e *SendError) IsTemp() bool {
 //
 // Returns:
 //   - The message ID as a string, or an empty string if no ID is available.
-func (e *SendError) MessageID() string {
-	if e == nil || e.affectedMsg == nil {
-		return ""
-	}
-	return e.affectedMsg.GetMessageID()
-}
+func (e *SendError) MessageID() string { _ = "STUB: not implemented"; return "" }
 
 // Msg returns the pointer to the affected message that caused the error.
 //
@@ -172,12 +117,7 @@ func (e *SendError) MessageID() string {
 //
 // Returns:
 //   - A pointer to the Msg that caused the error, or nil if not available.
-func (e *SendError) Msg() *Msg {
-	if e == nil || e.affectedMsg == nil {
-		return nil
-	}
-	return e.affectedMsg
-}
+func (e *SendError) Msg() *Msg { _ = "STUB: not implemented"; return nil }
 
 // EnhancedStatusCode returns the enhanced status code of the server response if the
 // server supports it, as described in RFC 2034.
@@ -193,12 +133,7 @@ func (e *SendError) Msg() *Msg {
 //
 // References:
 //   - https://datatracker.ietf.org/doc/html/rfc2034
-func (e *SendError) EnhancedStatusCode() string {
-	if e == nil {
-		return ""
-	}
-	return e.enhancedStatusCode
-}
+func (e *SendError) EnhancedStatusCode() string { _ = "STUB: not implemented"; return "" }
 
 // ErrorCode returns the error code of the server response.
 //
@@ -208,12 +143,7 @@ func (e *SendError) EnhancedStatusCode() string {
 //
 // Returns:
 //   - The error code as returned by the server, or 0 if not a server error.
-func (e *SendError) ErrorCode() int {
-	if e == nil {
-		return 0
-	}
-	return e.errcode
-}
+func (e *SendError) ErrorCode() int { _ = "STUB: not implemented"; return 0 }
 
 // String satisfies the fmt.Stringer interface for the SendErrReason type.
 //
@@ -223,33 +153,7 @@ func (e *SendError) ErrorCode() int {
 //
 // Returns:
 //   - A string representation of the SendErrReason.
-func (r SendErrReason) String() string {
-	switch r {
-	case ErrGetSender:
-		return "getting sender address"
-	case ErrGetRcpts:
-		return "getting recipient addresses"
-	case ErrSMTPMailFrom:
-		return "sending SMTP MAIL FROM command"
-	case ErrSMTPRcptTo:
-		return "sending SMTP RCPT TO command"
-	case ErrSMTPData:
-		return "sending SMTP DATA command"
-	case ErrSMTPDataClose:
-		return "closing SMTP DATA writer"
-	case ErrSMTPReset:
-		return "sending SMTP RESET command"
-	case ErrWriteContent:
-		return "sending message content"
-	case ErrConnCheck:
-		return "checking SMTP connection"
-	case ErrNoUnencoded:
-		return ErrServerNoUnencoded.Error()
-	case ErrAmbiguous:
-		return "ambiguous reason, check Msg.SendError for message specific reasons"
-	}
-	return "unknown reason"
-}
+func (r SendErrReason) String() string { _ = "STUB: not implemented"; return "" }
 
 // isTempError checks if the given SMTP error is of a temporary nature and should be retried.
 //
@@ -261,42 +165,8 @@ func (r SendErrReason) String() string {
 //
 // Returns:
 //   - true if the error is temporary, false otherwise.
-func isTempError(err error) bool {
-	return err.Error()[0] == '4'
-}
+func isTempError(err error) bool { _ = "STUB: not implemented"; return false }
 
-func errorCode(err error) int {
-	rootErr := errors.Unwrap(err)
-	if rootErr != nil {
-		err = rootErr
-	}
-	firstrune := err.Error()[0]
-	if firstrune < 52 || firstrune > 53 {
-		return 0
-	}
-	code := err.Error()[0:3]
-	errcode, cerr := strconv.Atoi(code)
-	if cerr != nil {
-		return 0
-	}
-	return errcode
-}
+func errorCode(err error) int { _ = "STUB: not implemented"; return 0 }
 
-func enhancedStatusCode(err error, supported bool) string {
-	if err == nil || !supported {
-		return ""
-	}
-	rootErr := errors.Unwrap(err)
-	if rootErr != nil {
-		err = rootErr
-	}
-	firstrune := err.Error()[0]
-	if firstrune != 50 && firstrune != 52 && firstrune != 53 {
-		return ""
-	}
-	re, rerr := regexp.Compile(`\b([245])\.\d{1,3}\.\d{1,3}\b`)
-	if rerr != nil {
-		return ""
-	}
-	return re.FindString(err.Error())
-}
+func enhancedStatusCode(err error, supported bool) string { _ = "STUB: not implemented"; return "" }

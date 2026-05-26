@@ -5,7 +5,6 @@
 package log
 
 import (
-	"fmt"
 	"io"
 	"log"
 )
@@ -24,47 +23,22 @@ type Stdlog struct {
 const CallDepth = 2
 
 // New returns a new Stdlog type that satisfies the Logger interface
-func New(output io.Writer, level Level) *Stdlog {
-	lf := log.Lmsgprefix | log.LstdFlags
-	return &Stdlog{
-		level: level,
-		err:   log.New(output, "ERROR: ", lf),
-		warn:  log.New(output, " WARN: ", lf),
-		info:  log.New(output, " INFO: ", lf),
-		debug: log.New(output, "DEBUG: ", lf),
-	}
-}
+func New(output io.Writer, level Level) *Stdlog { _ = "STUB: not implemented"; return nil }
 
 // logStdMessage is a helper function to handle different log levels and formats for Stdlog.
 func logStdMessage(logger *log.Logger, logData Log, callDepth int) {
-	format := fmt.Sprintf("%s %s", logData.directionPrefix(), logData.Format)
-	_ = logger.Output(callDepth, fmt.Sprintf(format, logData.Messages...))
+	_ = "STUB: not implemented"
+	return
 }
 
 // Debugf performs a Printf() on the debug logger
-func (l *Stdlog) Debugf(log Log) {
-	if l.level >= LevelDebug {
-		logStdMessage(l.debug, log, CallDepth)
-	}
-}
+func (l *Stdlog) Debugf(log Log) { _ = "STUB: not implemented"; return }
 
 // Infof performs a Printf() on the info logger
-func (l *Stdlog) Infof(log Log) {
-	if l.level >= LevelInfo {
-		logStdMessage(l.info, log, CallDepth)
-	}
-}
+func (l *Stdlog) Infof(log Log) { _ = "STUB: not implemented"; return }
 
 // Warnf performs a Printf() on the warn logger
-func (l *Stdlog) Warnf(log Log) {
-	if l.level >= LevelWarn {
-		logStdMessage(l.warn, log, CallDepth)
-	}
-}
+func (l *Stdlog) Warnf(log Log) { _ = "STUB: not implemented"; return }
 
 // Errorf performs a Printf() on the error logger
-func (l *Stdlog) Errorf(log Log) {
-	if l.level >= LevelError {
-		logStdMessage(l.err, log, CallDepth)
-	}
-}
+func (l *Stdlog) Errorf(log Log) { _ = "STUB: not implemented"; return }

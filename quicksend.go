@@ -5,11 +5,7 @@
 package mail
 
 import (
-	"bytes"
 	"crypto/tls"
-	"fmt"
-	"net"
-	"strconv"
 )
 
 type AuthData struct {
@@ -46,49 +42,8 @@ var testHookTLSConfig func() *tls.Config // nil, except for tests
 //   - A pointer to the generated Msg.
 //   - An error if any step in the process of mail generation or delivery failed.
 func QuickSend(addr string, auth *AuthData, from string, rcpts []string, subject string, content []byte) (*Msg, error) {
-	host, port, err := net.SplitHostPort(addr)
-	if err != nil {
-		return nil, fmt.Errorf("failed to split host and port from address: %w", err)
-	}
-	portnum, err := strconv.Atoi(port)
-	if err != nil {
-		return nil, fmt.Errorf("failed to convert port to int: %w", err)
-	}
-	client, err := NewClient(host, WithPort(portnum), WithTLSPolicy(TLSOpportunistic))
-	if err != nil {
-		return nil, fmt.Errorf("failed to create new client: %w", err)
-	}
-
-	if auth != nil && auth.Auth {
-		client.SetSMTPAuth(SMTPAuthAutoDiscover)
-		client.SetUsername(auth.Username)
-		client.SetPassword(auth.Password)
-	}
-
-	tlsConfig := client.tlsconfig
-	if testHookTLSConfig != nil {
-		tlsConfig = testHookTLSConfig()
-	}
-	if err = client.SetTLSConfig(tlsConfig); err != nil {
-		return nil, fmt.Errorf("failed to set TLS config: %w", err)
-	}
-
-	message := NewMsg()
-	if err = message.From(from); err != nil {
-		return nil, fmt.Errorf("failed to set MAIL FROM address: %w", err)
-	}
-	if err = message.To(rcpts...); err != nil {
-		return nil, fmt.Errorf("failed to set RCPT TO address: %w", err)
-	}
-	message.Subject(subject)
-	buffer := bytes.NewBuffer(content)
-	writeFunc := writeFuncFromBuffer(buffer)
-	message.SetBodyWriter(TypeTextPlain, writeFunc)
-
-	if err = client.DialAndSend(message); err != nil {
-		return nil, fmt.Errorf("failed to dial and send message: %w", err)
-	}
-	return message, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // NewAuthData creates a new AuthData instance with the provided username and password.
@@ -102,10 +57,4 @@ func QuickSend(addr string, auth *AuthData, from string, rcpts []string, subject
 //
 // Returns:
 //   - A pointer to the initialized AuthData instance.
-func NewAuthData(user, pass string) *AuthData {
-	return &AuthData{
-		Auth:     true,
-		Username: user,
-		Password: pass,
-	}
-}
+func NewAuthData(user, pass string) *AuthData { _ = "STUB: not implemented"; return nil }

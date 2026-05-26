@@ -6,7 +6,6 @@ package smtp
 
 import (
 	"net/textproto"
-	"strings"
 	"sync"
 )
 
@@ -41,14 +40,16 @@ type DefaultErrorHandler struct{}
 
 // HandleError satisfies the ResponseErrorHandler interface for the DefaultErrorHandler type
 func (d *DefaultErrorHandler) HandleError(_, _ string, _ *textproto.Conn, err error) error {
-	return err
+	_ = "STUB: not implemented"
+
+	// HandlerKey uniquely identifies a host-command pair for handler mapping.
+	//
+	// This struct is used to associate a specific SMTP host and command combination with
+	// a ResponseErrorHandler. It enables mapping and retrieval of handlers based on
+	// the source of the error.
+	return nil
 }
 
-// HandlerKey uniquely identifies a host-command pair for handler mapping.
-//
-// This struct is used to associate a specific SMTP host and command combination with
-// a ResponseErrorHandler. It enables mapping and retrieval of handlers based on
-// the source of the error.
 type HandlerKey struct {
 	Host    string
 	Command string
@@ -72,12 +73,9 @@ type ErrorHandlerRegistry struct {
 //
 // Returns:
 //   - A pointer to the newly constructed ErrorHandlerRegistry.
-func NewErrorHandlerRegistry() *ErrorHandlerRegistry {
-	return &ErrorHandlerRegistry{
-		handlers:       make(map[HandlerKey]ResponseErrorHandler),
-		defaultHandler: &DefaultErrorHandler{}, // Set the default handler
-	}
-}
+func NewErrorHandlerRegistry() *ErrorHandlerRegistry { _ = "STUB: not implemented"; return nil }
+
+// Set the default handler
 
 // RegisterHandler associates a custom handler with a specific host and command.
 //
@@ -89,9 +87,8 @@ func NewErrorHandlerRegistry() *ErrorHandlerRegistry {
 //   - command: The SMTP command to associate with the handler.
 //   - handler: The ResponseErrorHandler to register.
 func (r *ErrorHandlerRegistry) RegisterHandler(host, command string, handler ResponseErrorHandler) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.handlers[HandlerKey{Host: strings.ToLower(host), Command: strings.ToLower(command)}] = handler
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetHandler retrieves the handler for a given host and command.
@@ -106,12 +103,8 @@ func (r *ErrorHandlerRegistry) RegisterHandler(host, command string, handler Res
 // Returns:
 //   - The corresponding ResponseErrorHandler, or the default handler if none is registered.
 func (r *ErrorHandlerRegistry) GetHandler(host, command string) ResponseErrorHandler {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	if handler, ok := r.handlers[HandlerKey{Host: strings.ToLower(host), Command: strings.ToLower(command)}]; ok {
-		return handler
-	}
-	return r.defaultHandler
+	_ = "STUB: not implemented"
+	return *new(ResponseErrorHandler)
 }
 
 // SetDefaultHandler overrides the default ResponseErrorHandler.
@@ -122,7 +115,6 @@ func (r *ErrorHandlerRegistry) GetHandler(host, command string) ResponseErrorHan
 // Parameters:
 //   - handler: The new default ResponseErrorHandler to assign.
 func (r *ErrorHandlerRegistry) SetDefaultHandler(handler ResponseErrorHandler) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.defaultHandler = handler
+	_ = "STUB: not implemented"
+	return
 }

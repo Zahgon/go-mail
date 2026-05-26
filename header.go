@@ -4,8 +4,6 @@
 
 package mail
 
-import "strings"
-
 // Header is a type wrapper for a string and represents email header fields in a Msg.
 type Header string
 
@@ -146,20 +144,7 @@ const (
 // Returns:
 //   - A string representing the numerical value of the Importance level ("1" or "0"), or an empty string
 //     if the Importance level is unrecognized.
-func (i Importance) NumString() string {
-	switch i {
-	case ImportanceNonUrgent:
-		return "0"
-	case ImportanceLow:
-		return "0"
-	case ImportanceHigh:
-		return "1"
-	case ImportanceUrgent:
-		return "1"
-	default:
-		return ""
-	}
-}
+func (i Importance) NumString() string { _ = "STUB: not implemented"; return "" }
 
 // XPrioString returns the X-Priority string representation of the Importance level.
 //
@@ -169,20 +154,7 @@ func (i Importance) NumString() string {
 // Returns:
 //   - A string representing the X-Priority value of the Importance level ("1" or "5"), or an empty string
 //     if the Importance level is unrecognized.
-func (i Importance) XPrioString() string {
-	switch i {
-	case ImportanceNonUrgent:
-		return "5"
-	case ImportanceLow:
-		return "5"
-	case ImportanceHigh:
-		return "1"
-	case ImportanceUrgent:
-		return "1"
-	default:
-		return ""
-	}
-}
+func (i Importance) XPrioString() string { _ = "STUB: not implemented"; return "" }
 
 // String satisfies the fmt.Stringer interface for the Importance type and returns the string
 // representation of the Importance level.
@@ -192,20 +164,7 @@ func (i Importance) XPrioString() string {
 // Returns:
 //   - A string representing the Importance level ("non-urgent", "low", "high", or "urgent"), or an empty
 //     string if the Importance level is unrecognized.
-func (i Importance) String() string {
-	switch i {
-	case ImportanceNonUrgent:
-		return "non-urgent"
-	case ImportanceLow:
-		return "low"
-	case ImportanceHigh:
-		return "high"
-	case ImportanceUrgent:
-		return "urgent"
-	default:
-		return ""
-	}
-}
+func (i Importance) String() string { _ = "STUB: not implemented"; return "" }
 
 // String satisfies the fmt.Stringer interface for the Header type and returns the string
 // representation of the Header.
@@ -213,29 +172,25 @@ func (i Importance) String() string {
 // Returns:
 //   - A string representing the Header.
 func (h Header) String() string {
-	return string(h)
+	_ = "STUB: not implemented"
+
+	// String satisfies the fmt.Stringer interface for the AddrHeader type and returns the string
+	// representation of the AddrHeader.
+	//
+	// Returns:
+	//   - A string representing the AddrHeader.
+	return ""
 }
 
-// String satisfies the fmt.Stringer interface for the AddrHeader type and returns the string
-// representation of the AddrHeader.
-//
-// Returns:
-//   - A string representing the AddrHeader.
 func (a AddrHeader) String() string {
-	return string(a)
+	_ = "STUB: not implemented"
+
+	// IsAddrHeader checks if the provided string is an address header. It returns true on a valid AddrHeader
+	// and false for any other string.
+	//
+	// Parameters:
+	//   - header: The string to check.
+	return ""
 }
 
-// IsAddrHeader checks if the provided string is an address header. It returns true on a valid AddrHeader
-// and false for any other string.
-//
-// Parameters:
-//   - header: The string to check.
-func IsAddrHeader(header string) bool {
-	addrHeaderList := []string{"bcc", "cc", "envelopefrom", "from", "reply-to", "to"}
-	for _, addrHeader := range addrHeaderList {
-		if addrHeader == strings.ToLower(header) {
-			return true
-		}
-	}
-	return false
-}
+func IsAddrHeader(header string) bool { _ = "STUB: not implemented"; return false }
